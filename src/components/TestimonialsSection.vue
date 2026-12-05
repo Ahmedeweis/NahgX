@@ -61,45 +61,45 @@ const logo = (n) => logos[Object.keys(logos).find((p) => p.split('/').pop().spli
 // logo: رقم اللوجو من فولدر companies، أو سيبه فاضي يظهر أول حرف من الاسم.
 const testimonials = [
     {
-        name: 'أ. عبدالله الشهري',
+        name: 'أ. ماجد الشهري',
         role: 'رئيس مجلس الإدارة',
         org: 'جمعية البر الخيرية',
-        quote: 'نقلتنا نهج من اجتهادات متفرقة إلى خطة استراتيجية واضحة بمؤشرات نقيسها كل ربع سنة، وصار مجلس الإدارة يتخذ قراراته بثقة.',
+        quote: 'نقلتنا نهج إلى خطة استراتيجية واضحة بمؤشرات نقيسها، وصار قرارنا أوضح.',
         logo: logo(1)
     },
     {
         name: 'أ. نورة القحطاني',
         role: 'المديرة التنفيذية',
         org: 'جمعية رعاية الأسرة',
-        quote: 'أكثر ما ميّز الفريق هو الفهم العميق لبيئة القطاع غير الربحي. أنهينا متطلبات الحوكمة في وقت قياسي وبدون تعطيل لأعمالنا.',
+        quote: 'فريق يفهم القطاع غير الربحي، وأنهينا متطلبات الحوكمة في وقت قياسي.',
         logo: logo(2)
     },
     {
-        name: 'أ. فهد العتيبي',
+        name: 'أ. سلطان العتيبي',
         role: 'مدير تنمية الموارد',
         org: 'جمعية تحفيظ القرآن الكريم',
-        quote: 'ساعدونا في بناء ملف منح احترافي، وكانت النتيجة شراكات جديدة مع جهات مانحة لم نكن نصل إليها من قبل.',
+        quote: 'بنينا معهم ملف منح احترافي فتح لنا شراكات مع جهات مانحة جديدة.',
         logo: logo(3)
     },
     {
         name: 'أ. سارة الدوسري',
         role: 'مديرة البرامج والمشاريع',
         org: 'جمعية التنمية الأهلية',
-        quote: 'منهجية قياس الأثر اللي بنوها معنا غيّرت طريقة كتابة تقاريرنا تمامًا، وصار عندنا أرقام حقيقية نعرضها على الداعمين.',
+        quote: 'منهجية قياس الأثر غيّرت تقاريرنا، وصار عندنا أرقام حقيقية نعرضها.',
         logo: logo(4)
     },
     {
         name: 'أ. خالد الغامدي',
         role: 'أمين الصندوق',
         org: 'جمعية الإسكان الخيري',
-        quote: 'من أول جلسة تشخيص عرفنا وين الخلل بالضبط. التزام بالمواعيد ومتابعة مستمرة حتى بعد انتهاء المشروع.',
+        quote: 'من أول جلسة عرفنا وين الخلل، ومتابعتهم استمرت حتى بعد المشروع.',
         logo: logo(5)
     },
     {
         name: 'أ. ريم الحربي',
         role: 'مديرة الموارد البشرية',
         org: 'جمعية أصدقاء المرضى',
-        quote: 'بنوا معنا الهيكل التنظيمي والأدلة الإجرائية من الصفر، وصار كل موظف يعرف دوره ومسؤولياته بوضوح.',
+        quote: 'بنوا معنا الهيكل التنظيمي من الصفر، وصار كل موظف يعرف دوره بوضوح.',
         logo: logo(6)
     }
 ]
@@ -109,13 +109,19 @@ const track = ref(null)
 const atStart = ref(true)
 const atEnd = ref(false)
 
-// الصفحة عربي (RTL): scrollLeft بيبقى سالب، فبنشتغل بالقيمة المطلقة
+// بنشوف مكان أول وآخر كارت بالنسبة للسلايدر نفسه (بيشتغل صح في RTL في كل المتصفحات)
+// أول كارت (على اليمين) ظاهر كله = مفيش قبله ← السهم اليمين يقف
+// آخر كارت (على الشمال) ظاهر كله = مفيش بعده ← السهم الشمال يقف
 const update = () => {
     const el = track.value
     if (!el) return
-    const pos = Math.abs(el.scrollLeft)
-    atStart.value = pos <= 2
-    atEnd.value = pos >= el.scrollWidth - el.clientWidth - 2
+    const cards = el.querySelectorAll('.t-card')
+    if (!cards.length) return
+    const box = el.getBoundingClientRect()
+    const first = cards[0].getBoundingClientRect()
+    const last = cards[cards.length - 1].getBoundingClientRect()
+    atStart.value = first.right <= box.right + 6
+    atEnd.value = last.left >= box.left - 6
 }
 
 // dir = 1 للتالي (يعني ناحية الشمال في RTL)، -1 للسابق
@@ -267,50 +273,54 @@ onBeforeUnmount(() => ro?.disconnect())
     height: 100%;
     background: #fff;
     border-radius: 16px;
-    padding: 24px 24px 28px;
+    padding: 20px 20px 22px;
 }
 
 .t-card__quote {
     position: absolute;
-    top: 26px;
-    left: 24px;
-    width: 46px;
+    top: 20px;
+    left: 20px;
+    width: 36px;
     color: #E6E6E6;
 }
 
 .t-card__avatar {
-    width: 64px;
-    height: 64px;
+    width: 52px;
+    height: 52px;
     border-radius: 9999px;
     object-fit: cover;
     display: block;
 }
 
 .t-card__name {
-    margin-top: 24px;
-    font-size: 20px;
+    margin-top: 16px;
+    font-size: 18px;
     font-weight: 600;
     color: #111;
 }
 
 .t-card__role {
-    margin-top: 6px;
-    font-size: 15px;
+    margin-top: 4px;
+    font-size: 14px;
     font-weight: 500;
     color: #A3A3A3;
 }
 
 .t-card__text {
-    margin-top: 18px;
-    max-width: 92%;
-    font-size: 17px;
+    margin-top: 12px;
+    max-width: 100%;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 15px;
     line-height: 1.65;
     color: #555;
 }
 
 @media (min-width: 768px) {
     .t-card__text {
-        font-size: 18px;
+        font-size: 16px;
     }
 }
 
@@ -318,7 +328,7 @@ onBeforeUnmount(() => ro?.disconnect())
 .t-card__avatar--logo {
     background: #fff;
     object-fit: contain;
-    padding: 8px;
+    padding: 6px;
     box-shadow: inset 0 0 0 1px rgb(0 0 0 / 8%), 0 4px 12px -4px rgb(0 0 0 / 10%);
 }
 
@@ -327,7 +337,7 @@ onBeforeUnmount(() => ro?.disconnect())
     place-items: center;
     background: #013035;
     color: #4ACCAE;
-    font-size: 1.6rem;
+    font-size: 1.3rem;
     font-weight: 700;
 }
 </style>
