@@ -1,8 +1,8 @@
 <template>
-  <div class="w-full bg-white rounded-[28px] shadow-card-lg overflow-hidden border border-medical-blue-light/20">
+  <div class="w-full bg-white rounded-[28px] shadow-card-lg border border-medical-blue-light/20">
     <!-- Header -->
     <div
-      class="relative bg-gradient-to-br from-medical-navy-deep via-medical-navy to-medical-navy px-7 py-6 overflow-hidden">
+      class="relative rounded-t-[27px] bg-gradient-to-br from-medical-navy-deep via-medical-navy to-medical-navy px-7 py-6 overflow-hidden">
       <div
         class="absolute top-0 left-0 w-40 h-40 bg-medical-blue-light/10 rounded-full -translate-x-1/2 -translate-y-1/2">
       </div>
@@ -27,29 +27,14 @@
     <!-- Form Body -->
     <form @submit.prevent="submitBooking" class="p-6 sm:p-7 space-y-4 text-right">
       <!-- Advisory Service Selection -->
-      <div class="relative group">
-        <div class="absolute inset-y-0 right-4 flex items-center pointer-events-none">
+      <SelectMenu v-model="form.service" :options="serviceOptions" placeholder="مسار الاستشارة الاستراتيجية">
+        <template #icon>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="text-medical-navy/50">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round" />
           </svg>
-        </div>
-        <select v-model="form.service" required
-          class="w-full h-14 pr-14 pl-5 bg-medical-sky-light border-2 border-medical-sky rounded-2xl text-[14px] font-semibold text-medical-navy-deep appearance-none focus:outline-none focus:border-medical-blue transition-colors cursor-pointer">
-          <option value="" disabled selected>مسار الاستشارة الاستراتيجية</option>
-          <option value="معايير الحوكمة والامتثال (المركز الوطني)">معايير الحوكمة والامتثال (المركز الوطني)</option>
-          <option value="بناء وتطوير الخطة الاستراتيجية والتشغيلية">بناء وتطوير الخطة الاستراتيجية والتشغيلية</option>
-          <option value="تصميم المشاريع التنموية وحشد التبرعات">تصميم المشاريع التنموية وحشد التبرعات</option>
-          <option value="التحول الرقمي وتأسيس متجر التبرع السريع">التحول الرقمي وتأسيس متجر التبرع السريع</option>
-          <option value="الاستدامة المالية وتأسيس المحافظ الوقفية">الاستدامة المالية وتأسيس المحافظ الوقفية</option>
-        </select>
-        <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="text-medical-navy/50">
-            <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
-        </div>
-      </div>
+        </template>
+      </SelectMenu>
 
       <!-- Phone Number Field (جديد ومتناسق مع التصميم) -->
       <div class="relative group">
@@ -82,26 +67,17 @@
       </div>
 
       <!-- Custom Time Slots -->
-      <div class="relative group">
-        <label class="block text-xs font-bold text-medical-navy-deep mb-2">توقيت الجلسة (عن بُعد عبر Google Meet /
+      <div>
+        <label for="booking-time" class="block text-xs font-bold text-medical-navy-deep mb-2">توقيت الجلسة (عن بُعد عبر Google Meet /
           Zoom)</label>
-        <div class="absolute inset-y-0 right-4 mt-7 flex items-center pointer-events-none">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="text-medical-navy/50">
-            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
-            <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          </svg>
-        </div>
-        <select v-model="form.time" required
-          class="w-full h-14 pr-14 pl-5 bg-medical-sky-light border-2 border-medical-sky rounded-2xl text-[14px] font-semibold text-medical-navy-deep appearance-none focus:outline-none focus:border-medical-blue transition-colors cursor-pointer">
-          <option value="" disabled selected>اختر الوقت المناسب لك</option>
-          <option v-for="time in timeSlots" :key="time.id" :value="time.label">{{ time.label }}</option>
-        </select>
-        <div class="absolute inset-y-0 left-4 mt-7 flex items-center pointer-events-none">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="text-medical-navy/50">
-            <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
-        </div>
+        <SelectMenu id="booking-time" v-model="form.time" :options="timeOptions" placeholder="اختر الوقت المناسب لك">
+          <template #icon>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="text-medical-navy/50">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+              <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </template>
+        </SelectMenu>
       </div>
 
       <!-- حالة الإرسال -->
@@ -141,7 +117,16 @@
 </template>
 
 <script setup>
-import { reactive, ref } from 'vue'
+import { computed, reactive, ref } from 'vue'
+import SelectMenu from './SelectMenu.vue'
+
+const serviceOptions = [
+  'معايير الحوكمة والامتثال (المركز الوطني)',
+  'بناء وتطوير الخطة الاستراتيجية والتشغيلية',
+  'تصميم المشاريع التنموية وحشد التبرعات',
+  'التحول الرقمي وتأسيس متجر التبرع السريع',
+  'الاستدامة المالية وتأسيس المحافظ الوقفية'
+].map((label) => ({ value: label, label }))
 
 const generateBusinessDays = () => {
   const days = []
@@ -190,6 +175,8 @@ const timeSlots = ref([
   { id: '17:00', label: '05:00 مساءً' },
   { id: '18:00', label: '06:00 مساءً' },
 ])
+
+const timeOptions = computed(() => timeSlots.value.map((time) => ({ value: time.label, label: time.label })))
 
 const isLoading = ref(false)
 const statusMessage = ref('')

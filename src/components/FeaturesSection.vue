@@ -1,13 +1,10 @@
 <template>
-  <section class="relative w-full bg-medical-sky-light/60 -mt-1 pt-10 pb-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="relative w-full bg-white rounded-[32px] shadow-card-md  p-6 sm:p-8 lg:p-10 overflow-hidden">
+  <section class="relative w-full -mt-1 pt-10 pb-10">
+    <div class="w-full">
+      <div class="relative w-full p-6 sm:p-8 lg:p-10 overflow-hidden">
         <!-- Decorative gradients -->
         <div
-          class="absolute -top-20 -left-20 w-64 h-64 rounded-full bg-medical-blue-light/8 blur-3xl pointer-events-none">
-        </div>
-        <div
-          class="absolute -bottom-20 -right-20 w-72 h-72 rounded-full bg-medical-accent-light/8 blur-3xl pointer-events-none">
+          class="absolute -top-20 -left-20 w-64 h-64  pointer-events-none">
         </div>
         <div class="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-1">
           <!-- Feature 1 -->

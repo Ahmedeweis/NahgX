@@ -10,6 +10,29 @@ body {
   background: #F4F9FE;
 }
 
+/* ================================================================
+   خط العناوين الرئيسية (h1 + h2) — حالياً: Madika Arabic Bold (نسخة TRIAL)
+   عشان تغيّره: بدّل ملف public/fonts/heading.otf بملف الخط الجديد
+   بنفس الاسم، والتغيير يظهر فوراً. (لو الملف الجديد .ttf أو .woff2
+   غيّر الامتداد والـ format في السطر اللي تحت بس)
+   ================================================================ */
+@font-face {
+  font-family: 'Heading Font';
+  src: url('/fonts/heading.otf') format('opentype');
+  font-display: swap;
+}
+
+:root {
+  --font-heading: 'Heading Font', 'Cairo', system-ui, sans-serif;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  /* الخط فيه وزن واحد بس، فبنمنع المتصفح يعمل "بولد" مزيف يبوّظ شكله */
+  font-synthesis-weight: none;
+}
+
 * {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

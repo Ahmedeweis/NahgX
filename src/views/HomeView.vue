@@ -5,10 +5,13 @@
     <Navbar />
     <main>
       <HeroSection />
+      <ServicesBento />
       <FeaturesSection />
-      <PortfolioSection />
-      <InvoiceeFuture />
       <WhyAiAgents />
+      <PortfolioSection />
+      <StatsSection />
+      <MethodologySteps />
+      <TestimonialsSection />
       <Footer />
     </main>
   </div>
@@ -19,8 +22,11 @@ import Navbar from '../components/Navbar.vue'
 import HeroSection from '../components/HeroSection.vue'
 import FeaturesSection from '../components/FeaturesSection.vue'
 import PortfolioSection from '../components/PortfolioSection.vue'
-import InvoiceeFuture from '../components/InvoiceeFuture.vue'
+import StatsSection from '../components/StatsSection.vue'
+import ServicesBento from '../components/ServicesBento.vue'
+import MethodologySteps from '../components/MethodologySteps.vue'
 import WhyAiAgents from '../components/WhyAiAgents.vue'
+import TestimonialsSection from '../components/TestimonialsSection.vue'
 import Footer from '../components/Footer.vue'
 
 </script>
