@@ -15,13 +15,13 @@
                 </div>
                 <!-- الكلام اللي في النص -->
                 <div class="stage-center">
-                    <h2 id="partners-heading" class="text-3xl md:text-5xl font-bold text-black leading-tight">
-                        <bdi dir="ltr" class="text-[#013035]">{{ partners.length }}+</bdi>
-                        جهة تصنع أثرها مع <span class="text-[#4ACCAE]">نهج</span>
+                    <h2 id="partners-heading" class="text-3xl md:text-5xl font-bold text-nahg-dark leading-tight">
+                        <bdi dir="ltr">{{ partners.length }}+</bdi>
+                        جهة تصنع أثرها مع <span class="text-nahg-aqua">نهج</span>
                     </h2>
-                    <!-- زرار CTA: بيفتح فورم الحجز -->
+                    <!-- زرار CTA: بنفس ستايل "احجز استشارة" اللي في الهيرو (OffsetButton)، بيفتح فورم الحجز -->
                     <div class="mt-11">
-                        <CtaPill @click="openConsultationModal">اصنع أثرك</CtaPill>
+                        <OffsetButton @click="openConsultationModal">اصنع أثرك</OffsetButton>
                     </div>
                 </div>
             </div>
@@ -31,7 +31,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useContactModal } from '../composables/useContactModal'
-import CtaPill from './CtaPill.vue'
+import OffsetButton from './OffsetButton.vue'
 
 // نفس مودال الحجز اللي بيفتح من الـ Navbar
 const { open: openConsultationModal } = useContactModal()
@@ -152,7 +152,9 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
     width: 100%;
     aspect-ratio: 1;
     border-radius: 9999px;
-    background: #F8F8F8;
+    /* الحلقة بيضا صافي، وجوه الدايرة شفاف فبيبان لون خلفية السكشن نفسه
+       (86% = قطر الجزء الداخلي بعد الـ padding بتاع 7% من كل ناحية) */
+    background: radial-gradient(closest-side, transparent calc(86% - 0.5px), #fff 86%);
     padding: 7%;
     box-shadow: 0 10px 30px rgb(0 0 0 / 10%), 0 2px 6px rgb(0 0 0 / 6%);
     transition: transform 0.25s ease;
@@ -164,8 +166,6 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
     width: 100%;
     height: 100%;
     border-radius: 9999px;
-    background: #fff;
-    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 8%);
     padding: 14%;
     object-fit: contain;
     display: block;

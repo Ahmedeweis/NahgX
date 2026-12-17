@@ -29,6 +29,12 @@ const routes = [
     path: '/contact',
     name: 'contact',
     component: () => import('../views/contact.vue')
+  },
+  {
+    // صفحة سلة مؤقتة للسكاشن المشالة من الهوم — مش متربوطة بأي لينك
+    path: '/trash',
+    name: 'trash',
+    component: () => import('../views/TrashView.vue')
   }
 ]
 const router = createRouter({

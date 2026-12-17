@@ -1,5 +1,5 @@
 <template>
-    <footer class="relative overflow-hidden font-sans text-gray-200 bg-[#000d24] px-4 py-10 sm:px-8 md:px-12 md:py-16"
+    <footer class="relative overflow-hidden font-sans text-gray-200 bg-nahg-dark px-4 py-10 sm:px-8 md:px-12 md:py-16"
         dir="rtl">
 
         <div class="container relative z-10 mx-auto max-w-7xl">
@@ -8,14 +8,13 @@
 
                 <!-- Left Section: Brand & Bio -->
                 <div class="w-full space-y-5 lg:w-5/12">
-                    <router-link to="/" class="inline-flex items-center gap-3">
-                        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-white shadow-sm">
-                            <img src="/logo.png" class="h-6 w-6 object-contain" alt="شعار نهج التنفيذ" />
-                        </div>
-                        <span class="text-xl font-bold tracking-wide text-white">نهج التنفيذ</span>
+                    <!-- اللوجو الجديد (الأفقي) بنسخة فاتحة للخلفية الغامقة: src/assets/brand/logo-horizontal-light.svg -->
+                    <router-link to="/" class="inline-flex items-center" aria-label="شركة نهج — الرئيسية">
+                        <img src="../assets/brand/logo-horizontal-light.svg" class="h-14 w-auto" alt="شركة نهج"
+                            width="180" height="56" />
                     </router-link>
 
-                    <p class="text-sm leading-relaxed text-gray-300 sm:text-base">
+                    <p class="text-sm leading-relaxed text-white/80 sm:text-base">
                         شريكك الاستراتيجي لتمكين واستدامة منظمات القطاع الثالث في المملكة العربية السعودية، وفق معايير
                         المركز الوطني لتنمية القطاع غير الربحي ومستهدفات رؤية 2030.
                     </p>
@@ -27,9 +26,9 @@
                     <!-- Column 1: Services -->
                     <div class="space-y-4">
                         <h4 class="text-base font-semibold text-white sm:text-lg">خدماتنا الاستشارية</h4>
-                        <ul class="space-y-2.5 text-sm text-gray-400">
+                        <ul class="space-y-2.5 text-sm text-white/70">
                             <li v-for="service in servicesLinks" :key="service.to">
-                                <router-link :to="service.to" class="transition-colors hover:text-blue-400">
+                                <router-link :to="service.to" class="transition-colors hover:text-nahg-aqua">
                                     {{ service.label }}
                                 </router-link>
                             </li>
@@ -39,9 +38,9 @@
                     <!-- Column 2: Quick Links / Company -->
                     <div class="space-y-4">
                         <h4 class="text-base font-semibold text-white sm:text-lg">عن الشركة</h4>
-                        <ul class="space-y-2.5 text-sm text-gray-400">
+                        <ul class="space-y-2.5 text-sm text-white/70">
                             <li v-for="link in companyLinks" :key="link.to">
-                                <router-link :to="link.to" class="transition-colors hover:text-blue-400">
+                                <router-link :to="link.to" class="transition-colors hover:text-nahg-aqua">
                                     {{ link.label }}
                                 </router-link>
                             </li>
@@ -51,11 +50,11 @@
                     <!-- Column 3: Contact & Location -->
                     <div class="space-y-4">
                         <h4 class="text-base font-semibold text-white sm:text-lg">التواصل المباشر</h4>
-                        <ul class="space-y-2.5 text-sm text-gray-400">
+                        <ul class="space-y-2.5 text-sm text-white/70">
                             <li v-for="(item, index) in contactInfo" :key="index" :dir="item.dir || 'rtl'"
                                 :class="item.class">
                                 <template v-if="item.href">
-                                    <a :href="item.href" class="transition-colors hover:text-blue-400">
+                                    <a :href="item.href" class="transition-colors hover:text-nahg-aqua">
                                         {{ item.text }}
                                     </a>
                                 </template>
@@ -85,7 +84,7 @@
 
             <!-- Bottom Bar -->
             <div
-                class="flex flex-col items-center justify-between gap-4 border-t border-gray-800/80 pt-6 text-xs text-gray-400 sm:flex-row">
+                class="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/60 sm:flex-row">
                 <p class="text-center sm:text-right">&copy; 2026 نهج التنفيذ. جميع الحقوق محفوظة.</p>
                 <div class="flex gap-6">
                     <router-link v-for="item in legalLinks" :key="item.to" :to="item.to"

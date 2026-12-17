@@ -1,7 +1,8 @@
 <template>
-  <!-- transparent: من غير خلفية ولا ظل، عشان يبقى جزء من خلفية الهيرو (في الرئيسية) -->
-  <div class="w-full relative z-50"
-    :class="transparent ? 'bg-transparent' : 'bg-white shadow-[0_2px_20px_rgba(22,63,69,0.08)]'">
+  <!-- الهيدر بس اللي بيفضل ثابت فوق وانت بتنزل (sticky) — التوب بار بيمشي مع الصفحة عادي
+       transparent: من غير خلفية ولا ظل فوق الهيرو (في الرئيسية)، وأول ما الصفحة تنزل بيبقى أبيض -->
+  <div class="w-full sticky top-0 z-50 transition-[background-color,box-shadow] duration-300"
+    :class="transparent && !isScrolled ? 'bg-transparent' : 'bg-white shadow-[0_2px_20px_rgba(22,63,69,0.08)]'">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center h-20">
         <!-- Logo -->
@@ -116,7 +117,7 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import ConsultationModal from './ConsultationModal.vue'
 import HeaderToggles from './HeaderToggles.vue'
@@ -129,6 +130,19 @@ defineProps({
 const route = useRoute()
 const isMobileMenuOpen = ref(false)
 const { open: openConsultationModal } = useContactModal()
+
+// أول ما الصفحة تنزل (بعد التوب بار، h-11 = 44px) الهيدر الشفاف بياخد خلفية بيضا
+const isScrolled = ref(false)
+const onScroll = () => {
+  isScrolled.value = window.scrollY > 44
+}
+onMounted(() => {
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
+})
 
 // Close mobile menu automatically on page/route change
 watch(() => route.path, () => {

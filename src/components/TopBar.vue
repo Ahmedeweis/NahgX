@@ -27,7 +27,7 @@
                (لو عندكم لينك اللوكيشن بالظبط على جوجل ماب حطه في href) -->
           <a href="https://www.google.com/maps/search/?api=1&query=%D8%A3%D8%A8%D9%87%D8%A7%D8%8C%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9"
             target="_blank" rel="noopener noreferrer" title="افتح على جوجل ماب"
-            class="hidden md:flex items-center gap-2 text-sm text-nahg-dark/80 hover:text-nahg-dark transition-colors duration-200">
+            class="hidden md:flex items-center gap-2 text-sm text-black hover:text-nahg-dark transition-colors duration-200">
             <svg width="12" height="17" viewBox="0 0 92.3 132.3" aria-hidden="true">
               <path fill="#1a73e8" d="M60.2 2.2C55.8.8 51 0 46.1 0 32 0 19.3 6.4 10.8 16.5l21.8 18.3L60.2 2.2z" />
               <path fill="#ea4335" d="M10.8 16.5C4.1 24.5 0 34.9 0 46.1c0 8.7 1.7 15.7 4.6 22l28-33.3-21.8-18.3z" />
@@ -38,12 +38,12 @@
               <path fill="#34a853"
                 d="M59.1 109.2c15.4-24.1 33.3-35 33.3-63 0-7.7-1.9-14.9-5.2-21.3L25.6 98c2.6 3.4 5.3 7.3 7.9 11.3 9.4 14.5 6.8 23.1 12.8 23.1s3.4-8.7 12.8-23.2" />
             </svg>
-            <span class="font-medium">أبها، السعودية</span>
+            <span class="font-semibold">أبها، السعودية</span>
           </a>
         </div>
         <div class="flex items-center gap-8">
-          <div class="flex items-center gap-2.5 text-sm text-nahg-dark/80">
-            <span class="font-medium ltr:text-left rtl:text-right" dir="ltr">+966 58 076 2699</span>
+          <div class="flex items-center gap-2.5 text-sm text-black">
+            <span class="font-semibold ltr:text-left rtl:text-right" dir="ltr">+966 58 076 2699</span>
             <!-- أيقونة مصمتة بلون الهوية الغامق -->
             <svg width="16" height="16" viewBox="0 0 24 24" class="text-nahg-dark" aria-hidden="true">
               <path fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"
@@ -51,8 +51,8 @@
             </svg>
           </div>
           <div class="w-px h-4 bg-nahg-dark/10 hidden sm:block"></div>
-          <div class="hidden sm:flex items-center gap-2.5 text-sm text-nahg-dark/80">
-            <span class="font-medium">nahjaltanfith@gmail.com</span>
+          <div class="hidden sm:flex items-center gap-2.5 text-sm text-black">
+            <span class="font-semibold">nahjaltanfith@gmail.com</span>
             <!-- أيقونة مصمتة بلون الهوية الغامق (خط الظرف بلون خلفية التوب بار) -->
             <svg width="17" height="17" viewBox="0 0 24 24" class="text-nahg-dark" aria-hidden="true">
               <path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />

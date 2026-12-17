@@ -1,5 +1,5 @@
 <template>
-  <div class="relative min-h-screen w-full font-cairo overflow-x-hidden">
+  <div class="relative min-h-screen w-full font-cairo overflow-x-clip">
     <main>
       <!-- Section 1: Hero Landing -->
       <TopBar />

@@ -43,8 +43,9 @@ const imgFor = (name) => {
     return path ? images[path] : null
 }
 
-const DARK = '#013035'
-const MINT = '#4ACCAE'
+// ألوان الشكل المائل = ألوان اللوجو: الأول الغامق والتاني الفاتح
+const DARK = '#163F45'
+const MINT = '#79CDCF'
 
 const stats = [
     { key: 'organizations', img: imgFor('1'), value: partnersCount, label: 'منظمة غير ربحية', color: DARK },

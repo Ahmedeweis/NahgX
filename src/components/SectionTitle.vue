@@ -13,7 +13,7 @@
 
   - eyebrow: البادج الصغير فوق العنوان (اختياري)
   - title: العنوان
-  - highlight: جزء (أو أكتر من جزء كـ array) من العنوان يتلوّن بالنعناعي
+  - highlight: جزء (أو أكتر من جزء كـ array) من العنوان يتلوّن بلون اللوجو التاني #79CDCF (والباقي بلونه الأول #163F45)
   - linkTo / linkLabel: لينك تحت العنوان زي "كل الخدمات ←" (اختياري)
   - align: 'center' (الافتراضي) أو 'right'
   - lines: خطوط الديكور (فوق الهيدر، وعلى يمين العنوان). الافتراضي true
@@ -30,7 +30,7 @@
         <div class="relative inline-block" :class="{ 'mt-4': eyebrow }">
             <h2 :id="id" class="section-title__h2">
                 <template v-for="(part, i) in parts" :key="i">
-                    <span v-if="part.hl" class="text-[#4ACCAE]">{{ part.text }}</span>
+                    <span v-if="part.hl" class="text-nahg-aqua">{{ part.text }}</span>
                     <template v-else>{{ part.text }}</template>
                 </template>
             </h2>
@@ -106,7 +106,7 @@ const parts = computed(() => {
     font-size: 30px;
     font-weight: 700;
     line-height: 1.25;
-    color: #000000;
+    color: #163F45; /* لون اللوجو الأول */
 }
 
 @media (min-width: 768px) {
@@ -144,7 +144,7 @@ const parts = computed(() => {
     top: 0;
     left: calc(50% - 50vw);
     width: 50vw;
-    background: linear-gradient(to right, transparent, #4ACCAE);
+    background: linear-gradient(to right, transparent, #79CDCF);
 }
 
 /* على يمين العنوان: من أول العنوان لحد حافة الشاشة */
@@ -152,7 +152,7 @@ const parts = computed(() => {
     top: 50%;
     left: calc(100% + 24px);
     width: 50vw;
-    background: linear-gradient(to left, transparent, #4ACCAE);
+    background: linear-gradient(to left, transparent, #79CDCF);
 }
 
 @media (prefers-reduced-motion: reduce) {
