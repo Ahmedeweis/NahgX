@@ -85,3 +85,22 @@ input::placeholder,
 select::placeholder {
   color: #9AAFC6;
 }
+/* ================================================================
+   خلفيات سكاشن الرئيسية: لون ولون بالتبادل (أوتوماتيك حسب الترتيب)
+   غيّر اللونين هنا بس عشان تجرّب:
+     --section-color-1 → السكشن الأول بعد الهيرو، والتالت، والخامس...
+     --section-color-2 → التاني، والرابع، والسادس...
+   (القاعدة دي بتكسب على كلاسات bg-... اللي جوه السكاشن)
+   ================================================================ */
+:root {
+  --section-color-1: #F9FAFB;
+  --section-color-2: #FFFFFF;
+}
+
+.alt-sections > section:nth-of-type(odd) {
+  background-color: var(--section-color-1);
+}
+
+.alt-sections > section:nth-of-type(even) {
+  background-color: var(--section-color-2);
+}
