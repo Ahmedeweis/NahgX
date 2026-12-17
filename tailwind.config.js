@@ -4,11 +4,26 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Cairo', 'Tajawal', 'system-ui', 'sans-serif'],
-        cairo: ['Cairo', 'sans-serif'],
+        // خط الهوية (STC ← Euclid ← Cairo) متعرّف في src/style.css (--font-main)
+        // font-cairo فضلت بنفس الاسم عشان مستخدمة في الصفحات، بس بقت بخط الهوية
+        sans: ['var(--font-main)'],
+        cairo: ['var(--font-main)'],
         tajawal: ['Tajawal', 'sans-serif'],
       },
       colors: {
+        // ألوان الهوية الجديدة (دليل الهوية — صفحة ألوان الشعار)
+        nahg: {
+          dark: '#163F45',     // الأساسي الغامق
+          'dark-2': '#517074',
+          'dark-3': '#899EA0',
+          'dark-4': '#C6CFD1',
+          'dark-5': '#E7EBEB',
+          aqua: '#79CDCF',     // الأساسي الفاتح
+          'aqua-2': '#9AD7D9',
+          'aqua-3': '#BCE4E5',
+          'aqua-4': '#DDF1F2',
+          'aqua-5': '#F2F9FA',
+        },
         medical: {
           navy: '#0B3D91',
           'navy-dark': '#062A6B',

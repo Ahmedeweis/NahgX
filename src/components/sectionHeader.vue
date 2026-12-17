@@ -177,7 +177,7 @@ defineProps({
   line-height: 1.2;
   letter-spacing: -0.5px;
   margin: 0 0 14px 0;
-  font-family: 'Cairo', 'Tajawal', sans-serif;
+  font-family: var(--font-main);
 }
 
 /* ==========================================
@@ -189,7 +189,7 @@ defineProps({
   color: black;
   max-width: 420px;
   margin: 0;
-  font-family: 'Cairo', 'Tajawal', sans-serif;
+  font-family: var(--font-main);
   font-weight: 400;
 }
 

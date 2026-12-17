@@ -1,21 +1,48 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
+/* الدارك مود بالـ class (بيتحط على <html> من usePreferences.js) بدل إعداد الجهاز */
+@custom-variant dark (&:where(.dark, .dark *));
+
 html {
   scroll-behavior: smooth;
 }
 
-body {
-  font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
-  background: #F4F9FE;
+/* ================================================================
+   خطوط الهوية الجديدة (من فولدر الهوية/Fonts) — بالترتيب:
+     1. STC                → عربي + إنجليزي + أرقام (عادي 400 / بولد 700)
+     2. Euclid Circular A  → إنجليزي بس (Light) — احتياطي
+     3. Cairo / Tajawal    → الخطوط القديمة — احتياطي
+   الترتيب ده متعرّف مرة واحدة في --font-main، ومستخدم في body
+   وفي Tailwind (font-sans / font-cairo) والعناوين.
+   ================================================================ */
+@font-face {
+  font-family: 'STC';
+  src: url('/fonts/stc-regular.woff2') format('woff2');
+  /* من غير التشكيل (U+064B–065F و U+0670): الخط مفيهوش تموضع للتشكيل فوق الحروف
+     فالشدّة كانت بتطلع جنب الحرف — كده الحرف المشكّل بيترسم بـ Cairo بتشكيل صح */
+  unicode-range: U+0000-064A, U+0660-066F, U+0671-10FFFF;
+  font-weight: 100 500; /* الأوزان الخفيفة والعادية → الملف العادي */
+  font-display: swap;
 }
 
-/* ================================================================
-   خط العناوين الرئيسية (h1 + h2) — حالياً: Madika Arabic Bold (نسخة TRIAL)
-   عشان تغيّره: بدّل ملف public/fonts/heading.otf بملف الخط الجديد
-   بنفس الاسم، والتغيير يظهر فوراً. (لو الملف الجديد .ttf أو .woff2
-   غيّر الامتداد والـ format في السطر اللي تحت بس)
-   ================================================================ */
+@font-face {
+  font-family: 'STC';
+  src: url('/fonts/stc-bold.woff2') format('woff2');
+  unicode-range: U+0000-064A, U+0660-066F, U+0671-10FFFF;
+  font-weight: 600 900; /* semibold / bold / extrabold → الملف البولد */
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Euclid Circular A';
+  src: url('/fonts/euclid-circular-a-light.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* الخط القديم للعناوين (Madika Arabic — TRIAL) — مبقاش مستخدم.
+   للرجوع له: خلّي --font-heading تبدأ بـ 'Heading Font' */
 @font-face {
   font-family: 'Heading Font';
   src: url('/fonts/heading.otf') format('opentype');
@@ -23,13 +50,19 @@ body {
 }
 
 :root {
-  --font-heading: 'Heading Font', 'Cairo', system-ui, sans-serif;
+  --font-main: 'STC', 'Euclid Circular A', 'Cairo', 'Tajawal', system-ui, sans-serif;
+  --font-heading: var(--font-main);
+}
+
+body {
+  font-family: var(--font-main);
+  background: #F4F9FE;
 }
 
 h1,
 h2 {
   font-family: var(--font-heading);
-  /* الخط فيه وزن واحد بس، فبنمنع المتصفح يعمل "بولد" مزيف يبوّظ شكله */
+  /* بنمنع المتصفح يعمل "بولد" مزيف — STC فيه ملف بولد حقيقي */
   font-synthesis-weight: none;
 }
 

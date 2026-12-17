@@ -1,17 +1,20 @@
 <template>
   <div class="relative min-h-screen font-cairo">
     <!-- Section 1: Hero Landing -->
+    <!-- الهيدر شفاف وخلفية الهيرو طالعة تحته (التوب بار ليه خلفيته #FAFBFD) -->
     <TopBar />
-    <Navbar />
+    <Navbar transparent />
     <main>
-      <HeroSection />
-      <ServicesBento />
-      <FeaturesSection />
-      <WhyAiAgents />
+      <!-- الهيرو القديم: <HeroSection /> (src/components/HeroSection.vue) -->
+      <HeroCube under-header />
       <PortfolioSection />
       <StatsSection />
       <MethodologySteps />
       <TestimonialsSection />
+      <!-- الخدمات + المميزات + "جاهز لتمكين منظمتك" اتنقلوا هنا بعد آراء العملاء -->
+      <ServicesBento />
+      <FeaturesSection />
+      <WhyAiAgents />
       <Footer />
     </main>
   </div>
@@ -19,7 +22,7 @@
 <script setup>
 import TopBar from '../components/TopBar.vue'
 import Navbar from '../components/Navbar.vue'
-import HeroSection from '../components/HeroSection.vue'
+import HeroCube from '../components/HeroCube.vue'
 import FeaturesSection from '../components/FeaturesSection.vue'
 import PortfolioSection from '../components/PortfolioSection.vue'
 import StatsSection from '../components/StatsSection.vue'

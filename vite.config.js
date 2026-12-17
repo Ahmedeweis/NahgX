@@ -24,6 +24,8 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
+            // three.js بيتحمّل lazy من RubikCube.vue، فنسيبه في chunk لوحده
+            if (id.includes('/node_modules/three/')) return;
             if (id.includes('vue') || id.includes('pinia') || id.includes('vue-router') || id.includes('vue-i18n')) {
               return 'vendor-core';
             }

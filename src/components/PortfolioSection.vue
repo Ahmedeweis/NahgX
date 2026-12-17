@@ -20,7 +20,9 @@
                         جهة تصنع أثرها مع <span class="text-[#4ACCAE]">نهج</span>
                     </h2>
                     <!-- زرار CTA: بيفتح فورم الحجز -->
-                    <button type="button" class="cta-pill" @click="openConsultationModal">اصنع أثرك</button>
+                    <div class="mt-11">
+                        <CtaPill @click="openConsultationModal">اصنع أثرك</CtaPill>
+                    </div>
                 </div>
             </div>
         </div>
@@ -29,6 +31,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useContactModal } from '../composables/useContactModal'
+import CtaPill from './CtaPill.vue'
 
 // نفس مودال الحجز اللي بيفتح من الـ Navbar
 const { open: openConsultationModal } = useContactModal()
@@ -166,28 +169,5 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
     padding: 14%;
     object-fit: contain;
     display: block;
-}
-/* ── زرار CTA ── */
-.cta-pill {
-    margin-top: 2.75rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 3.5rem;
-    padding-inline: 2.5rem;
-    background: #fff;
-    color: #000;
-    font-size: 1.1rem;
-    font-weight: 700;
-    border-radius: 10px;
-    /* حلقة #F8F8F8 حوالين الزرار (زي حلقات اللوجوهات) + ظل ناعم برا */
-    box-shadow: 0 0 0 7px #F8F8F8, 0 12px 32px rgb(0 0 0 / 10%);
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.cta-pill:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 0 7px #F8F8F8, 0 16px 38px rgb(0 0 0 / 14%);
 }
 </style>

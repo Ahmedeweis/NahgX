@@ -58,9 +58,9 @@
                 </article>
             </div>
 
-            <!-- زرار كل الخدمات (نفس ستايل "اصنع أثرك") -->
-            <div class="text-center">
-                <router-link to="/services" class="cta-pill">كل الخدمات</router-link>
+            <!-- زرار كل الخدمات (مكوّن CtaPill — نفس زرار "اصنع أثرك") -->
+            <div class="text-center mt-11">
+                <CtaPill to="/services">كل الخدمات</CtaPill>
             </div>
         </div>
     </section>
@@ -68,6 +68,7 @@
 
 <script setup>
 import SectionTitle from './SectionTitle.vue'
+import CtaPill from './CtaPill.vue'
 
 const planSteps = ['الرؤية والرسالة', 'الأهداف الاستراتيجية', 'الخطة التشغيلية', 'مؤشرات الأداء']
 
@@ -331,25 +332,4 @@ const icons = {
     }
 }
 
-/* زرار كل الخدمات: نفس ستايل زرار "اصنع أثرك" */
-.cta-pill {
-    margin-top: 2.75rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 3.5rem;
-    padding-inline: 2.5rem;
-    background: #fff;
-    color: #000;
-    font-size: 1.1rem;
-    font-weight: 700;
-    border-radius: 10px;
-    box-shadow: 0 0 0 7px #F8F8F8, 0 12px 32px rgb(0 0 0 / 10%);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.cta-pill:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 0 7px #F8F8F8, 0 16px 38px rgb(0 0 0 / 14%);
-}
 </style>
