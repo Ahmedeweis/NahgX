@@ -11,7 +11,9 @@
            — الألوان نفسها: --section-color-1 / --section-color-2 -->
       <div class="alt-sections">
         <PortfolioSection />    <!-- 28+ جهة تصنع أثرها مع نهج -->
-        <ServicesWireframe />   <!-- وايرفريم مؤقت: هنا هتتعرض الخدمات (كروت). "كل ما تحتاجه جمعيتك" اتنقل لـ /trash -->
+        <ServicesCards />       <!-- كل ما تحتاجه جمعيتك في مكان واحد + كروت (منقولة من ProgramCards في /trash). الوايرفريم القديم: ServicesWireframe.vue -->
+        <WorksSection />        <!-- أعمالنا تحكي قصّتنا (سلايدر المشاريع — نسخة من WorkCoverflow اللي في /trash) -->
+        <PricingSection />      <!-- عقود مرنة تناسب احتياج جمعيتك (الأسعار — منقول من PricingPlans اللي في /trash) -->
         <MethodologySteps />    <!-- ثلاث مراحل من التشخيص إلى الأثر -->
         <StatsSection />        <!-- أرقامنا وإنجازاتنا (بعد المنهجية: الدليل على النتيجة، وجنب آراء العملاء) -->
         <TestimonialsSection /> <!-- آراء عملائنا -->
@@ -44,9 +46,11 @@ import TopBar from '../components/TopBar.vue'
 import Navbar from '../components/Navbar.vue'
 import HeroCube from '../components/HeroCube.vue'
 import PortfolioSection from '../components/PortfolioSection.vue'
+import WorksSection from '../components/WorksSection.vue'
 import StatsSection from '../components/StatsSection.vue'
-import ServicesWireframe from '../components/ServicesWireframe.vue'
+import ServicesCards from '../components/ServicesCards.vue'
 import MethodologySteps from '../components/MethodologySteps.vue'
+import PricingSection from '../components/PricingSection.vue'
 import TestimonialsSection from '../components/TestimonialsSection.vue'
 import Footer from '../components/Footer.vue'
 import { ref, onMounted, onBeforeUnmount } from 'vue'
@@ -54,8 +58,9 @@ import { setContactModalLocked } from '../composables/useContactModal'
 
 // قفل مؤقت: كل لينكات الصفحة الرئيسية مش بتودّي في حتة، وزراير الاستشارة مش بتفتح المودال.
 // الحاجات اللي جوه الصفحة (السلايدر، تابات الخدمات، منيو الموبايل) شغالة عادي.
-// عشان ترجّع كل حاجة زي ما كانت: خلّي LINKS_DISABLED = false
-const LINKS_DISABLED = true
+// على اللوكال (npm run dev) اللينكات شغالة عادي ومفيش توست — القفل على النسخة المرفوعة (build) بس.
+// عشان ترجّع كل حاجة زي ما كانت في كل مكان: خلّي LINKS_DISABLED = false
+const LINKS_DISABLED = !import.meta.env.DEV
 
 const toastVisible = ref(false)
 let toastTimer = null

@@ -7,7 +7,6 @@
             <SectionTitle
                 id="methodology-heading"
                 title="ثلاث مراحل من التشخيص إلى الأثر."
-                :highlight="['التشخيص', 'الأثر', '.']"
             />
 
             <!-- الكروت -->

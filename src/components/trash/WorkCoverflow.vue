@@ -1,11 +1,11 @@
 <!--
-  "أعمالنا تحكي قصّتنا بنفسها" — معرض أعمال ثلاثي الأبعاد على خلفية غامقة
+  "أعمالنا تحكي قصّتنا" — معرض أعمال ثلاثي الأبعاد على خلفية غامقة
   (من التصميم: _wireframe/نهج/نفذ/نفذ.png)
 
-  - الكارت اللي في النص ملوّن: صورة داخلية فوق + عنوان المشروع + رقم النتيجة + زرار سهم
+  - الكارت اللي في النص ملوّن: صورة ملوّنة بالعرض كله من أول الكارت، وتحتها عنوان ← وصف ← سهم لينك
   - الكروت اللي على الجناب أبيض وأسود ومايلة ناحية النص
-  - التنقل: دوسة على أي كارت، النقط اللي تحت، أسهم الكيبورد، السحب في الموبايل، وبيقلب لوحده كل 4.5 ثانية
-  - المشاريع مؤقتة (للعرض بس) — الصور: src/assets/imgs/trash/work-*.webp
+  - التنقل: دوسة على أي كارت، النقط اللي تحت، أسهم الكيبورد، السحب في الموبايل (ثابت، مابيقلبش لوحده)
+  - المشاريع: src/data/projects.js (نفس مشاريع صفحة سابقة الأعمال)
 -->
 <template>
     <section class="wk-section" aria-labelledby="work-heading" aria-roledescription="carousel">
@@ -13,36 +13,37 @@
         <span class="wk-bg-letter" aria-hidden="true">ن</span>
 
         <div class="relative text-center px-4">
-            <p class="wk-brand">نهج <span>التنفيذ</span></p>
-            <h2 id="work-heading" class="wk-title">
-                <span class="block">أعمالنا <em>تحكي</em></span>
-                <span class="block"><em>قصّتنا</em> بنفسها</span>
-            </h2>
+            <h2 id="work-heading" class="wk-title">أعمالنا تحكي قصّتنا</h2>
         </div>
 
         <div class="wk-stage" tabindex="0" aria-label="الأعمال — استخدم الأسهم للتنقل" @keydown="onKey"
-            @mouseenter="hover = true" @mouseleave="hover = false" @pointerdown="onDown" @pointerup="onUp">
+            @pointerdown="onDown" @pointerup="onUp">
             <!-- إضاءة ورا الكارت اللي في النص -->
             <span class="wk-glow" aria-hidden="true"></span>
 
             <article v-for="(w, i) in works" :key="w.title" class="wk-card" :class="{ 'wk-card--active': i === active }"
                 :style="cardStyle(i)" :aria-hidden="i !== active" @click="go(i)">
-                <img :src="w.img" alt="" class="wk-card__img" draggable="false" />
+                <!-- لو صورة المشروع لوجو الجهة: غلاف متصمم (LogoCover) بدل الصورة العادية -->
+                <LogoCover v-if="w.logo" compact class="wk-card__img" :logo="w.image" :alt="`شعار ${w.client}`" />
+                <img v-else :src="w.image" alt="" class="wk-card__img" draggable="false" />
 
-                <!-- المحتوى (بيظهر في الكارت اللي في النص بس) -->
-                <span class="wk-card__word" aria-hidden="true">أثر</span>
+                <!-- المحتوى (بيظهر في الكارت اللي في النص بس): عنوان ← وصف (أو الحاجات اللي سلّمناها) ← سهم لينك -->
                 <div class="wk-card__body">
                     <h3 class="wk-card__title">{{ w.title }}</h3>
-                    <div class="wk-card__foot">
-                        <a href="#" class="wk-card__btn" :tabindex="i === active ? 0 : -1" aria-label="شاهد المشروع"
-                            @click.stop>
-                            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true">
+                    <ul v-if="w.deliverables" class="wk-card__chips" aria-label="اللي عملناه">
+                        <li v-for="d in w.deliverables" :key="d.title">{{ d.title }}</li>
+                    </ul>
+                    <p v-else class="wk-card__desc">{{ w.description }}</p>
+                    <router-link :to="`/portfolio/${w.slug}`" class="wk-card__link" :tabindex="i === active ? 0 : -1" @click.stop>
+                        <span class="wk-card__btn" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
                                 <path d="M17 17 7 7m0 0v8m0-8h8" stroke="currentColor" stroke-width="2"
                                     stroke-linecap="round" stroke-linejoin="round" />
                             </svg>
-                        </a>
-                        <p class="wk-card__stat">{{ w.stat }}</p>
-                    </div>
+                        </span>
+                        <span>تفاصيل المشروع</span>
+                        <span class="sr-only">: {{ w.title }}</span>
+                    </router-link>
                 </div>
             </article>
         </div>
@@ -56,23 +57,11 @@
 </template>
 
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { ref } from 'vue'
+import { projects as works } from '@/data/projects'
+import LogoCover from '@/components/LogoCover.vue'
 
-const files = import.meta.glob('@/assets/imgs/trash/work-*.webp', { eager: true, import: 'default' })
-const img = (n) => files[Object.keys(files).find((k) => k.endsWith(`work-${n}.webp`))]
-
-const works = [
-    { img: img(1), title: 'إطلاق الهوية الرقمية لجمعية خيرية من الصفر.', stat: '3,100 متابع في أول أسبوعين، والمحتوى مجدول لأسبوعين قدّام.' },
-    { img: img(2), title: 'بناء الخطة الاستراتيجية لجمعية تنموية.', stat: '4 أهداف استراتيجية و18 مؤشر أداء قابل للقياس.' },
-    { img: img(3), title: 'تجهيز جمعية لمعايير الحوكمة.', stat: '12 لائحة وسياسة معتمدة خلال 6 أسابيع.' },
-    { img: img(4), title: 'تقرير أثر سنوي لجهة مانحة.', stat: 'تقرير من 40 صفحة يوثّق أثر 9 مشاريع.' },
-    { img: img(5), title: 'موقع إلكتروني لجمعية أهلية.', stat: 'ضعف عدد طلبات التطوع في أول شهر.' },
-    { img: img(6), title: 'حملة رمضانية لجمع التبرعات.', stat: 'تجاوز المستهدف بنسبة 35٪.' },
-    { img: img(7), title: 'تأهيل فريق المتطوعين وإدارته.', stat: '120 متطوعًا مدرّبًا في 3 مدن.' },
-]
-
-const active = ref(Math.floor(works.length / 2))
-const hover = ref(false)
+const active = ref(0) // أول مشروع في النص
 const n = works.length
 
 // المسافة (بالخانات) بين الكارت والكارت اللي في النص، بتلف من الناحيتين
@@ -124,16 +113,6 @@ const onUp = (e) => {
     if (Math.abs(dx) < 40) return
     go(active.value + (dx > 0 ? 1 : -1)) // سحب لليمين = اللي بعده (RTL)
 }
-
-// يقلب لوحده
-let timer = 0
-onMounted(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    timer = setInterval(() => {
-        if (!hover.value && !document.hidden) go(active.value + 1)
-    }, 4500)
-})
-onBeforeUnmount(() => clearInterval(timer))
 </script>
 
 <style scoped>
@@ -159,33 +138,19 @@ onBeforeUnmount(() => clearInterval(timer))
     user-select: none;
 }
 
-.wk-brand {
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-}
-
-.wk-brand span {
-    color: var(--accent);
-}
-
+/* عنوان في سطر واحد، بلون واحد */
 .wk-title {
-    margin-top: 10px;
-    font-size: clamp(40px, 7vw, 92px);
+    font-size: clamp(30px, 6vw, 80px);
     font-weight: 800;
-    line-height: 1.05;
-}
-
-.wk-title em {
-    font-style: normal;
-    color: var(--accent);
+    line-height: 1.1;
+    white-space: nowrap;
 }
 
 /* ===== المسرح ===== */
 .wk-stage {
     position: relative;
     height: calc(var(--card-h) + 40px);
-    margin-top: -18px;
+    margin-top: 28px; /* مسافة بين العنوان والكروت عشان الكارت مايغطيش على الكلام */
     perspective: 1200px;
     outline: none;
     touch-action: pan-y;
@@ -237,46 +202,29 @@ onBeforeUnmount(() => clearInterval(timer))
     cursor: default;
 }
 
-.wk-card--active .wk-card__img {
-    top: 15%;
-    left: 9%;
-    width: 82%;
-    height: 46%;
-    border-radius: 14px;
-    filter: grayscale(1) brightness(0.55);
-}
-
-/* الكلمة الكبيرة ورا الصورة */
-.wk-card__word {
-    position: absolute;
-    top: -3%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: calc(var(--card-w) * 0.5);
-    font-weight: 900;
-    line-height: 1;
-    color: #fff;
-    opacity: 0;
-    z-index: 0;
-    transition: opacity 0.5s ease;
-    pointer-events: none;
-}
-
+/* الكارت اللي في النص: الصورة بالعرض كله من أول الكارت من فوق، وملوّنة */
 .wk-card--active .wk-card__img {
     z-index: 1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 48%;
+    border-radius: 0;
+    filter: none;
 }
 
-.wk-card--active .wk-card__word {
-    opacity: 0.9;
-}
-
+/* تحت الصورة: عنوان ← وصف ← سهم لينك */
 .wk-card__body {
     position: absolute;
     z-index: 2;
+    top: 48%; /* نفس طول الصورة */
     left: 0;
     right: 0;
     bottom: 0;
-    padding: 0 7% 7%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 4% 7% 7%; /* العنوان لازق تحت الصورة على طول */
     opacity: 0;
     transform: translateY(10px);
     transition: opacity 0.4s ease, transform 0.4s ease;
@@ -291,39 +239,69 @@ onBeforeUnmount(() => clearInterval(timer))
 }
 
 .wk-card__title {
-    font-size: calc(var(--card-w) * 0.085);
+    font-size: calc(var(--card-w) * 0.072);
     font-weight: 800;
-    line-height: 1.3;
+    line-height: 1.35;
+    color: #0B2428;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.wk-card__desc {
+    margin-top: 8%; /* مسافة واضحة بين العنوان والوصف */
+    font-size: calc(var(--card-w) * 0.046);
+    line-height: 1.6;
+    color: rgba(11, 36, 40, 0.8);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* اللينك: السهم + "تفاصيل المشروع" جنبه، دايمًا في آخر الكارت */
+.wk-card__link {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: calc(var(--card-w) * 0.05);
+    font-weight: 700;
     color: #0B2428;
 }
 
-.wk-card__foot {
-    margin-top: 10%;
+/* الحاجات اللي سلّمناها للجهة */
+.wk-card__chips {
+    margin-top: 6%;
     display: flex;
-    align-items: center;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.wk-card__chips li {
+    padding: 4px 12px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.55);
+    color: #0B2428;
+    font-size: calc(var(--card-w) * 0.043);
+    font-weight: 700;
 }
 
 .wk-card__btn {
     flex-shrink: 0;
     display: grid;
     place-items: center;
-    width: calc(var(--card-w) * 0.2);
-    height: calc(var(--card-w) * 0.2);
+    width: calc(var(--card-w) * 0.16);
+    height: calc(var(--card-w) * 0.16);
     border-radius: 50%;
     background: #fff;
     color: #0B2428;
     transition: transform 0.2s ease;
 }
 
-.wk-card__btn:hover {
+.wk-card__link:hover .wk-card__btn {
     transform: scale(1.06);
-}
-
-.wk-card__stat {
-    font-size: calc(var(--card-w) * 0.042);
-    line-height: 1.5;
-    color: rgba(11, 36, 40, 0.8);
 }
 
 /* ===== النقط ===== */
@@ -351,7 +329,7 @@ onBeforeUnmount(() => clearInterval(timer))
 
 .wk-stage:focus-visible .wk-card--active,
 .wk-dot:focus-visible,
-.wk-card__btn:focus-visible {
+.wk-card__link:focus-visible {
     outline: 2px solid #fff;
     outline-offset: 3px;
 }

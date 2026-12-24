@@ -3,7 +3,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
 
             <!-- العنوان (الهيدر الموحّد) -->
-            <SectionTitle id="stats-heading" title="أرقامنا وإنجازاتنا" highlight="وإنجازاتنا" />
+            <SectionTitle id="stats-heading" title="أرقامنا وإنجازاتنا" />
 
             <!-- الكروت: موبايل كارت في كل صف، تابلت كارتين وبعدين كارت في النص، كمبيوتر 3 جنب بعض -->
             <div ref="gridEl" class="mt-10 md:mt-14 flex flex-wrap justify-center gap-6 lg:gap-10">

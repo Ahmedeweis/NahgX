@@ -11,6 +11,12 @@ const routes = [
     component: () => import('../views/ServicesView.vue')
   },
   {
+    // تفاصيل الخدمة — البيانات من src/data/services.js
+    path: '/services/:slug',
+    name: 'service',
+    component: () => import('../views/ServiceDetails.vue')
+  },
+  {
     path: '/about',
     name: 'about',
     component: () => import('../views/about.vue')
@@ -19,6 +25,12 @@ const routes = [
     path: '/portfolio',
     name: 'portfolio',
     component: () => import('../views/portfolio.vue')
+  },
+  {
+    // تفاصيل المشروع — البيانات من src/data/projects.js
+    path: '/portfolio/:slug',
+    name: 'project',
+    component: () => import('../views/ProjectDetails.vue')
   },
   // {
   //   path: '/projects',

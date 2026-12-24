@@ -3,7 +3,7 @@
         <div class="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-24">
 
             <!-- العنوان (الهيدر الموحّد) -->
-            <SectionTitle id="testimonials-heading" title="آراء عملائنا" highlight="عملائنا" />
+            <SectionTitle id="testimonials-heading" title="آراء عملائنا" />
 
             <!-- السلايدر: الأسهم على الجناب في الكمبيوتر، وتحت الكروت في الموبايل -->
             <div class="t-slider mt-12 md:mt-16">
@@ -254,9 +254,9 @@ onBeforeUnmount(() => ro?.disconnect())
     }
 }
 
-/* ===== الكارت: حلقة فاتحة برا + جوا أبيض ===== */
+/* ===== الكارت: حلقة بيضا برا + جوا بنفس لون خلفية السكشن (#F9FAFB) ===== */
 .t-card {
-    background: #F7F7F7;
+    background: #FFFFFF;
     padding: 8px;
     border-radius: 22px;
     box-shadow: 0 18px 40px -12px rgb(0 0 0 / 10%), 0 2px 6px rgb(0 0 0 / 4%);
@@ -271,7 +271,7 @@ onBeforeUnmount(() => ro?.disconnect())
 .t-card__inner {
     position: relative;
     height: 100%;
-    background: #fff;
+    background: #F9FAFB;
     border-radius: 16px;
     padding: 20px 20px 22px;
 }

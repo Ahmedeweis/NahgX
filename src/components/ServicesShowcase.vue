@@ -11,7 +11,7 @@
     <section id="services" class="py-16 md:py-24 overflow-x-clip" aria-labelledby="services-heading">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <!-- العنوان (الهيدر الموحّد) — بيطلع مع الصفحة عادي -->
-            <SectionTitle id="services-heading" title="كل ما تحتاجه جمعيتك في مكان واحد" highlight="في مكان واحد" />
+            <SectionTitle id="services-heading" title="كل ما تحتاجه جمعيتك في مكان واحد" />
             <div class="mt-10 md:mt-14 grid lg:grid-cols-12 gap-5 lg:gap-8 items-start">
                 <!-- القائمة (يمين) -->
                 <ul ref="tabsEl" role="tablist" aria-label="الخدمات" aria-orientation="vertical"

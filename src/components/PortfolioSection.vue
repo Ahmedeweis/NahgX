@@ -17,7 +17,7 @@
                 <div class="stage-center">
                     <h2 id="partners-heading" class="text-3xl md:text-5xl font-bold text-nahg-dark leading-tight">
                         <bdi dir="ltr">{{ partners.length }}+</bdi>
-                        جهة تصنع أثرها مع <span class="text-nahg-aqua">نهج</span>
+                        جهة تصنع أثرها مع نهج
                     </h2>
                     <!-- زرار CTA: بنفس ستايل "احجز استشارة" اللي في الهيرو (OffsetButton)، بيفتح فورم الحجز -->
                     <div class="mt-11">

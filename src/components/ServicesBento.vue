@@ -6,7 +6,6 @@
             <SectionTitle
                 id="services-bento-heading"
                 title="كل ما تحتاجه جمعيتك في مكان واحد"
-                highlight="في مكان واحد"
             />
 
             <!-- البنتو -->

@@ -6,34 +6,29 @@
       id="services-heading"
       eyebrow="خدماتنا الاستشارية"
       title="كل ما تحتاجه جمعيتك في مكان واحد"
-      highlight="في مكان واحد"
       link-to="/services"
       link-label="كل الخدمات"
     />
 
   - eyebrow: البادج الصغير فوق العنوان (اختياري)
-  - title: العنوان
-  - highlight: جزء (أو أكتر من جزء كـ array) من العنوان يتلوّن بلون اللوجو التاني #79CDCF (والباقي بلونه الأول #163F45)
+  - title: العنوان — بلون واحد بس (الغامق #163F45)، من غير أي كلمة بلون تاني
   - linkTo / linkLabel: لينك تحت العنوان زي "كل الخدمات ←" (اختياري)
   - align: 'center' (الافتراضي) أو 'right'
   - lines: خطوط الديكور (فوق الهيدر، وعلى يمين العنوان). الافتراضي true
     ملحوظة: الخطوط بتوصل لحافة الشاشة، فالسكشن لازم يبقى عليه overflow-hidden
   - id: بيتحط على الـ h2 عشان aria-labelledby بتاع السكشن
+  - dark: للسكاشن اللي خلفيتها غامقة (زي أعمالنا) — العنوان بيبقى أبيض
 -->
 <template>
-    <div class="section-title" :class="[`section-title--${align}`, { 'section-title--lines': lines }]">
+    <div class="section-title"
+        :class="[`section-title--${align}`, { 'section-title--lines': lines, 'section-title--dark': dark }]">
         <!-- خط فوق الهيدر: من حافة الشاشة الشمال لحد النص -->
         <span v-if="lines" class="st-line st-line--top" aria-hidden="true"></span>
 
         <span v-if="eyebrow" class="section-title__eyebrow">{{ eyebrow }}</span>
 
         <div class="relative inline-block" :class="{ 'mt-4': eyebrow }">
-            <h2 :id="id" class="section-title__h2">
-                <template v-for="(part, i) in parts" :key="i">
-                    <span v-if="part.hl" class="text-nahg-aqua">{{ part.text }}</span>
-                    <template v-else>{{ part.text }}</template>
-                </template>
-            </h2>
+            <h2 :id="id" class="section-title__h2">{{ title }}</h2>
             <!-- خط على يمين العنوان، في نفس مستواه -->
             <span v-if="lines" class="st-line st-line--side" aria-hidden="true"></span>
         </div>
@@ -46,28 +41,15 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
-
-const props = defineProps({
+defineProps({
     title: { type: String, required: true },
     eyebrow: { type: String, default: '' },
-    highlight: { type: [String, Array], default: () => [] },
     linkTo: { type: String, default: '' },
     linkLabel: { type: String, default: 'عرض الكل' },
     align: { type: String, default: 'center', validator: (v) => ['right', 'center'].includes(v) },
     lines: { type: Boolean, default: true },
     id: { type: String, default: undefined },
-})
-
-// بيقسم العنوان لأجزاء عادية وأجزاء ملوّنة
-const parts = computed(() => {
-    const hl = (Array.isArray(props.highlight) ? props.highlight : [props.highlight]).filter(Boolean)
-    if (!hl.length) return [{ text: props.title, hl: false }]
-    const escaped = hl.map((h) => h.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
-    return props.title
-        .split(new RegExp(`(${escaped.join('|')})`))
-        .filter(Boolean)
-        .map((text) => ({ text, hl: hl.includes(text) }))
+    dark: { type: Boolean, default: false },
 })
 </script>
 
@@ -113,6 +95,11 @@ const parts = computed(() => {
     .section-title__h2 {
         font-size: 48px;
     }
+}
+
+/* خلفية غامقة: العنوان أبيض */
+.section-title--dark .section-title__h2 {
+    color: #fff;
 }
 
 .section-title__link {
