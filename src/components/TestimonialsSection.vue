@@ -36,6 +36,13 @@
                     </article>
                 </div>
 
+                <!-- النقط: في الموبايل بس، بين السهمين (كارت واحد في الشاشة) -->
+                <div class="t-dots">
+                    <button v-for="(t, i) in testimonials" :key="i" type="button" class="t-dot"
+                        :class="{ 't-dot--active': i === active }" :aria-label="`الرأي ${i + 1}`"
+                        :aria-current="i === active" @click="goTo(i)"></button>
+                </div>
+
                 <button type="button" class="t-arrow t-arrow--next" :disabled="atEnd" aria-label="الرأي التالي"
                     @click="go(1)">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
@@ -108,6 +115,14 @@ const testimonials = [
 const track = ref(null)
 const atStart = ref(true)
 const atEnd = ref(false)
+const active = ref(0) // الكارت اللي ظاهر (للنقط في الموبايل)
+
+// المسافة من بداية كارت للكارت اللي بعده
+const stepOf = (el) => {
+    const card = el.querySelector('.t-card')
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 0
+    return card ? card.offsetWidth + gap : el.clientWidth
+}
 
 // بنشوف مكان أول وآخر كارت بالنسبة للسلايدر نفسه (بيشتغل صح في RTL في كل المتصفحات)
 // أول كارت (على اليمين) ظاهر كله = مفيش قبله ← السهم اليمين يقف
@@ -122,16 +137,21 @@ const update = () => {
     const last = cards[cards.length - 1].getBoundingClientRect()
     atStart.value = first.right <= box.right + 6
     atEnd.value = last.left >= box.left - 6
+    active.value = Math.min(cards.length - 1, Math.round(Math.abs(el.scrollLeft) / stepOf(el)))
 }
 
 // dir = 1 للتالي (يعني ناحية الشمال في RTL)، -1 للسابق
 const go = (dir) => {
     const el = track.value
     if (!el) return
-    const card = el.querySelector('.t-card')
-    const gap = parseFloat(getComputedStyle(el).columnGap) || 0
-    const step = card ? card.offsetWidth + gap : el.clientWidth
-    el.scrollBy({ left: -dir * step, behavior: 'smooth' })
+    el.scrollBy({ left: -dir * stepOf(el), behavior: 'smooth' })
+}
+
+// النقط: روح لكارت معيّن (في RTL الـ scrollLeft بالسالب)
+const goTo = (i) => {
+    const el = track.value
+    if (!el) return
+    el.scrollTo({ left: -i * stepOf(el), behavior: 'smooth' })
 }
 
 // بنحدّث حالة الأسهم كل ما مقاس السلايدر يتغير (تغيير حجم الشاشة أو تحميل الصور)
@@ -181,6 +201,63 @@ onBeforeUnmount(() => ro?.disconnect())
 .t-track>.t-card {
     flex: 0 0 88%;
     scroll-snap-align: start;
+}
+
+/* النقط: مخفية غير في الموبايل */
+.t-dots {
+    display: none;
+    order: 1;
+    gap: 8px;
+}
+
+.t-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #C9D3D4;
+    transition: width 0.25s ease, background 0.25s ease;
+}
+
+.t-dot--active {
+    width: 24px;
+    background: #013035;
+}
+
+/* الموبايل: كارت واحد في النص بالعرض كله (يبان 20px من اللي قبله واللي بعده)،
+   وتحته صف بعرض الكارت: سهم ← النقط ← سهم */
+@media (max-width: 767px) {
+    .t-slider {
+        justify-content: space-between;
+        align-items: center;
+        padding-inline: 16px;
+    }
+
+    /* السلايدر بيوصل لحافة الشاشة (بيلغي الـ px-4 + padding الصف) */
+    .t-track {
+        gap: 12px;
+        padding: 8px 32px 32px;
+        scroll-padding-inline: 32px;
+        margin: -8px -32px -20px;
+        width: calc(100% + 64px);
+    }
+
+    .t-track>.t-card {
+        flex: 0 0 100%;
+        scroll-snap-align: center;
+    }
+
+    .t-track>.t-card:hover {
+        transform: none;
+    }
+
+    .t-dots {
+        display: flex;
+    }
+
+    .t-arrow {
+        width: 46px;
+        height: 46px;
+    }
 }
 
 @media (min-width: 768px) {

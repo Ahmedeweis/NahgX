@@ -4,7 +4,8 @@
   (الوايرفريم اللي كان هنا: ServicesWireframe.vue)
 
   - كل كارت: صورة طويلة + اسم الخدمة + نقط (علامات صح) باللي بيدخل فيها + تحت: النجوم يمين والسعر (ر.س) شمال
-  - 3 كروت في الصف، والصف الأخير بيبدأ من اليمين
+  - 3 كروت في الصف (2 في التابلت)، والصف الأخير بيبدأ من اليمين
+  - الموبايل: سلايدر بالعرض (الكارت في النص) وتحته صف بالعرض: سهم يمين ← النقط ← سهم شمال — والسحب شغال برضه
   - ⚠️ الأسعار والتقييمات مؤقتة — محتاجة الأرقام الحقيقية
   - كل الكروت عليها إطار ملوّن وظل ثابتين؛ الهوفر: الكارت بيطلع لفوق والإطار يغمق والصورة تكبر سنة
   - البيانات: src/data/services.js — والكارت بيودّي على صفحة الخدمة /services/:slug (ServiceDetails.vue)
@@ -16,7 +17,7 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <SectionTitle id="services-heading" title="كل ما تحتاجه جمعيتك في مكان واحد" />
 
-            <div class="pg-grid">
+            <div ref="track" class="pg-grid" @scroll.passive="onScroll">
                 <router-link v-for="s in services" :key="s.slug" :to="`/services/${s.slug}`" class="pg-card">
                     <div class="pg-card__media">
                         <img :src="s.img" alt="" loading="lazy" />
@@ -55,13 +56,62 @@
                     </div>
                 </router-link>
             </div>
+
+            <!-- الموبايل بس: أسهم يمين وشمال + نقط (في RTL: السهم اليمين = اللي قبله، الشمال = اللي بعده) -->
+            <div class="pg-nav" aria-label="التنقل بين الخدمات">
+                <button type="button" class="pg-arrow" :disabled="active === 0" aria-label="الخدمة السابقة"
+                    @click="go(active - 1)">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m9 6 6 6-6 6" />
+                    </svg>
+                </button>
+                <div class="pg-dots">
+                    <button v-for="(s, i) in services" :key="s.slug" type="button" class="pg-dot"
+                        :class="{ 'pg-dot--active': i === active }" :aria-label="`الخدمة ${i + 1}`"
+                        :aria-current="i === active" @click="go(i)"></button>
+                </div>
+                <button type="button" class="pg-arrow" :disabled="active === services.length - 1"
+                    aria-label="الخدمة التالية" @click="go(active + 1)">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m15 6-6 6 6 6" />
+                    </svg>
+                </button>
+            </div>
         </div>
     </section>
 </template>
 
 <script setup>
+import { ref } from 'vue'
 import SectionTitle from './SectionTitle.vue'
 import { services, gradeOf } from '@/data/services'
+
+// سلايدر الموبايل: الكروت جنب بعض بالعرض والأسهم بتحرّك كارت كارت
+const track = ref(null)
+const active = ref(0)
+
+// المسافة بين بداية كارت والكارت اللي بعده
+const stepOf = (el) => {
+    const cards = el.children
+    return cards.length > 1 ? Math.abs(cards[1].offsetLeft - cards[0].offsetLeft) : el.clientWidth
+}
+
+const go = (i) => {
+    const el = track.value
+    if (!el) return
+    const idx = Math.max(0, Math.min(services.length - 1, i))
+    // في RTL الـ scrollLeft بيبقى بالسالب: الكارت اللي بعده على الشمال
+    el.scrollTo({ left: -idx * stepOf(el), behavior: 'smooth' })
+    active.value = idx
+}
+
+const onScroll = () => {
+    const el = track.value
+    if (!el) return
+    active.value = Math.min(services.length - 1, Math.round(Math.abs(el.scrollLeft) / stepOf(el)))
+}
 </script>
 
 <style scoped>
@@ -86,10 +136,91 @@ import { services, gradeOf } from '@/data/services'
     }
 }
 
+/* الأسهم والنقط: مخفية غير في الموبايل */
+.pg-nav {
+    display: none;
+}
+
+/* الموبايل: سلايدر بالعرض — الكارت في النص وحتة من اللي قبله واللي بعده، وتحته صف الأسهم والنقط */
 @media (max-width: 639px) {
+    /* السلايدر بيوصل لحافة الشاشة (بيلغي الـ px-4 بتاع الكونتينر)،
+       والكارت في النص: 32px من كل ناحية، يبان منها 20px من الكارت اللي قبله واللي بعده */
     .pg-grid {
-        --cols: 1;
+        --gap: 12px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        /* فوق وتحت: مساحة للظل والإطار عشان مايتقصّوش */
+        padding: 8px 32px 28px;
+        scroll-padding-inline: 32px;
+        margin: 40px -16px -20px;
     }
+
+    .pg-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .pg-grid > * {
+        flex: 0 0 100%;
+        width: auto;
+        scroll-snap-align: center;
+    }
+
+    /* مفيش طلوع لفوق في اللمس (كان بيتقص جوه السلايدر) */
+    .pg-card:hover,
+    .pg-card:focus-visible {
+        transform: none;
+    }
+
+    /* صف واحد بعرض السكشن (نفس عرض الكارت): السهمين على الأطراف والنقط في النص */
+    .pg-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-inline: 16px;
+        /* بعيد عن الكروت وظلها (كان لازق في خلفية الكروت) */
+        margin-top: 32px;
+    }
+}
+
+.pg-arrow {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 2px solid #163F45;
+    color: #163F45;
+    background: #fff;
+    transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.pg-arrow:not(:disabled):active {
+    background: #163F45;
+    color: #fff;
+}
+
+.pg-arrow:disabled {
+    opacity: 0.3;
+}
+
+.pg-dots {
+    display: flex;
+    gap: 8px;
+}
+
+.pg-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #C9E3E4;
+    transition: width 0.25s ease, background 0.25s ease;
+}
+
+.pg-dot--active {
+    width: 24px;
+    background: #163F45;
 }
 
 /* الكارت: فيه padding عشان الإطار الملوّن يبقى حوالين الصورة والكلام */

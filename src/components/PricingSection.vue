@@ -439,6 +439,30 @@ const plan = computed(() => plans[active.value])
 }
 
 /* ===== موبايل ===== */
+/* مفتاح التبديل: الاسم فوق والسعر الصغير تحته، عشان "يبدأ من 10 آلاف ر.س" كان بيزق الصندوق برا الشاشة */
+@media (max-width: 639px) {
+    .pr-toggle {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        padding: 6px;
+        border-radius: 16px;
+    }
+
+    .pr-toggle__btn {
+        flex-direction: column;
+        gap: 2px;
+        height: auto;
+        min-height: 58px;
+        padding: 8px 6px;
+        font-size: 16px;
+        line-height: 1.3;
+        text-align: center;
+    }
+
+    .pr-toggle__hint {
+        font-size: 13px;
+    }
+}
+
 @media (max-width: 767px) {
     .pr-card {
         grid-template-columns: 1fr;
