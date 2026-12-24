@@ -15,7 +15,7 @@
             <!-- العنوان + خطوط الديكور (نفس خطوط SectionTitle: خط فوق من الشمال، وخط على يمين العنوان) -->
             <div class="pr-head text-center">
                 <span class="pr-line pr-line--top" aria-hidden="true"></span>
-                <div class="relative inline-block">
+                <div class="pr-title-wrap relative inline-block">
                     <h2 id="pricing-heading" class="pr-title">
                         عقود مرنة تناسب احتياج جمعيتك<span class="pr-dot">.</span>
                     </h2>
@@ -184,6 +184,22 @@ const plan = computed(() => plans[active.value])
 
 .pr-dot {
     color: #79CDCF;
+}
+
+/* الموبايل: لو العنوان نزل سطرين بياخد العرض كله والخط اللي على يمينه بيتزق برا الشاشة،
+   فبنسيب له مساحة (24px من كل ناحية عشان العنوان يفضل في النص)، والسطور متساوية */
+@media (max-width: 767px) {
+    .pr-title-wrap {
+        max-width: calc(100% - 48px);
+    }
+
+    .pr-line--side {
+        left: calc(100% + 8px);
+    }
+
+    .pr-title {
+        text-wrap: balance;
+    }
 }
 
 .pr-sub {

@@ -27,7 +27,7 @@
 
         <span v-if="eyebrow" class="section-title__eyebrow">{{ eyebrow }}</span>
 
-        <div class="relative inline-block" :class="{ 'mt-4': eyebrow }">
+        <div class="st-wrap relative inline-block" :class="{ 'mt-4': eyebrow }">
             <h2 :id="id" class="section-title__h2">{{ title }}</h2>
             <!-- خط على يمين العنوان، في نفس مستواه -->
             <span v-if="lines" class="st-line st-line--side" aria-hidden="true"></span>
@@ -140,6 +140,22 @@ defineProps({
     left: calc(100% + 24px);
     width: 50vw;
     background: linear-gradient(to left, transparent, #79CDCF);
+}
+
+/* الموبايل: لو العنوان نزل سطرين بياخد العرض كله والخط اللي على يمينه بيتزق برا الشاشة،
+   فبنسيب له مساحة (24px من كل ناحية عشان العنوان يفضل في النص)، والسطور متساوية */
+@media (max-width: 767px) {
+    .st-wrap {
+        max-width: calc(100% - 48px);
+    }
+
+    .st-line--side {
+        left: calc(100% + 8px);
+    }
+
+    .section-title__h2 {
+        text-wrap: balance;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
