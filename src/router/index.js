@@ -65,4 +65,11 @@ const router = createRouter({
     return { top: 0, behavior: 'smooth' }
   }
 })
+// قفل مؤقت: في النسخة المرفوعة (build) الرئيسية بس اللي بتظهر — أي صفحة تانية (حتى لو اللينك اتكتب بإيد) بترجع للرئيسية.
+// على اللوكال (npm run dev) كل الصفحات شغالة عادي. (نفس فكرة LINKS_DISABLED في src/views/HomeView.vue)
+const ONLY_HOME = !import.meta.env.DEV
+router.beforeEach((to) => {
+  if (ONLY_HOME && to.name !== 'home') return { name: 'home' }
+})
+
 export default router
