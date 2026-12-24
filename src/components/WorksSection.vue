@@ -6,7 +6,7 @@
   - الكروت اللي على الجناب أبيض وأسود ومايلة ناحية النص
   - اللينك لتفاصيل المشروع (/portfolio/:slug) هو السهم + "تفاصيل المشروع" بس، مش الكارت كله
   - التنقل: دوسة على أي كارت جانبي، النقط اللي تحت، أسهم الكيبورد، السحب في الموبايل (ثابت، مابيقلبش لوحده)
-  - المشاريع: src/data/projects.js (نفس مشاريع صفحة سابقة الأعمال)
+  - المشاريع: مختارة من src/data/projects.js (FEATURED في السكريبت، 6 ماكسيموم)
 -->
 <template>
     <section class="wk-section" aria-labelledby="work-heading" aria-roledescription="carousel">
@@ -65,9 +65,13 @@
 
 <script setup>
 import { ref } from 'vue'
-import { projects as works } from '@/data/projects'
+import { findProject } from '@/data/projects'
 import LogoCover from '@/components/LogoCover.vue'
 import SectionTitle from '@/components/SectionTitle.vue'
+
+// المشاريع اللي بتظهر في الرئيسية بس وبالترتيب ده (6 ماكسيموم) — باقي المشاريع في projects.js لصفحة سابقة الأعمال
+const FEATURED = ['midad', 'sharah', 'ruqi', 'namaa', 'nahj-educational']
+const works = FEATURED.map(findProject).filter(Boolean).slice(0, 6)
 
 const active = ref(0) // أول مشروع في النص
 const n = works.length
@@ -378,7 +382,7 @@ const onClickAfterDrag = (e) => {
     text-decoration: underline;
     text-decoration-color: rgba(121, 205, 207, 0.7);
     text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
+    text-underline-offset: 10px;
     transition: color 0.3s ease, text-decoration-color 0.3s ease;
 }
 
