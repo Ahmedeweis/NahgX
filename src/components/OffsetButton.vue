@@ -25,7 +25,7 @@
   <a v-else-if="href" :href="href" target="_blank" rel="noopener noreferrer" class="offset-btn" :style="vars">
     <slot />
   </a>
-  <button v-else type="button" class="offset-btn" :style="vars">
+  <button v-else :type="type" class="offset-btn" :style="vars">
     <slot />
   </button>
 </template>
@@ -36,6 +36,7 @@ import { computed } from 'vue'
 const props = defineProps({
   to: { type: [String, Object], default: '' },
   href: { type: String, default: '' },
+  type: { type: String, default: 'button' },
   color: { type: String, default: '#163F45' },
   lineColor: { type: String, default: '#79CDCF' },
   textColor: { type: String, default: '#ffffff' },

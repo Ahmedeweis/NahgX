@@ -7,7 +7,6 @@
 -->
 <template>
     <div class="min-h-screen bg-white font-cairo text-[#0B2428]" dir="rtl">
-        <TopBar />
         <Navbar />
 
         <main v-if="service">
@@ -158,7 +157,6 @@
 <script setup>
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import TopBar from '@/components/TopBar.vue'
 import Navbar from '@/components/Navbar.vue'
 import Footer from '@/components/Footer.vue'
 import CtaPill from '@/components/CtaPill.vue'

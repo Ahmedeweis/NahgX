@@ -2,24 +2,24 @@
     <div class="relative min-h-screen w-full font-cairo overflow-x-clip">
         <main>
             <!-- Section 1: Hero Landing -->
-            <TopBar />
             <Navbar />
             <sectionHeader :title="bannerTitle" :pageTitle="bannerPageTitle" :description="bannerDescription" />
-            <aboutStyle />
+            <AboutSupport />
+            <StatsSection />
             <Footer />
         </main>
     </div>
 </template>
 <script setup>
-import TopBar from '@/components/TopBar.vue'
 import Navbar from '@/components/Navbar.vue'
 import sectionHeader from '@/components/sectionHeader.vue';
-import aboutStyle from '@/components/about-style.vue'
+import StatsSection from '@/components/StatsSection.vue'
+import AboutSupport from '@/components/AboutSupport.vue'
 import Footer from '@/components/Footer.vue'
 
-const bannerTitle = "شريكك التقني ";
+const bannerTitle = "من نحن";
 const bannerPageTitle = "من نحن";
-const bannerDescription = "خبرة في تطوير البرمجيات، تصميم تجربة المستخدم، وحلول الأعمال المتكاملة لدعم نمو شركتك في السوق العربي.";
+const bannerDescription = "شريك متخصص في دعم القطاع الثالث: نساعد الجمعيات والمؤسسات الأهلية على بناء حوكمة قوية، وخطط استراتيجية مستدامة، وأثر مجتمعي يمكن قياسه.";
 
 </script>
 <style scoped></style>

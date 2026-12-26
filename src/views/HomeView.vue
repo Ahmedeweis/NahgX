@@ -11,7 +11,7 @@
            — الألوان نفسها: --section-color-1 / --section-color-2 -->
       <div class="alt-sections">
         <PortfolioSection />    <!-- 28+ جهة تصنع أثرها مع نهج -->
-        <ServicesCards />       <!-- كل ما تحتاجه جمعيتك في مكان واحد + كروت (منقولة من ProgramCards في /trash). الوايرفريم القديم: ServicesWireframe.vue -->
+        <ServicesCards more-to="/services" />       <!-- كل ما تحتاجه جمعيتك في مكان واحد + كروت (منقولة من ProgramCards في /trash). الوايرفريم القديم: ServicesWireframe.vue -->
         <WorksSection />        <!-- أعمالنا تحكي قصّتنا (سلايدر المشاريع — نسخة من WorkCoverflow اللي في /trash) -->
         <PricingSection />      <!-- عقود مرنة تناسب احتياج جمعيتك (الأسعار — منقول من PricingPlans اللي في /trash) -->
         <MethodologySteps />    <!-- ثلاث مراحل من التشخيص إلى الأثر -->

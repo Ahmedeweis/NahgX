@@ -1,290 +1,212 @@
+<!--
+  سابقة الأعمال: كروت بشكل "كروت المنصات" (من _wireframe/نهج/نفذ/المنصات.png)
+  صورة فوق + شارة + عنوان + وصف + زرار "المزيد..."
+  - المواقع والمنصات: حقيقية (بيانات وصور من مشروع Nahg_System) — بتفتح الموقع الفعلي في تاب جديد
+-->
 <template>
     <div class="min-h-screen bg-white font-cairo text-gray-900" dir="rtl">
-        <!-- Top Navigation -->
-        <TopBar />
         <Navbar />
-        <sectionHeader :title="bannerTitle" :pageTitle="bannerPageTitle" :description="bannerDescription" />
-        <main class="py-12 sm:py-16 lg:py-20">
+        <sectionHeader :title="bannerTitle" :pageTitle="bannerTitle" :description="bannerDescription" />
+
+        <!-- المواقع -->
+        <section class="py-16 md:py-20 overflow-hidden" aria-labelledby="sites-heading">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div
-                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch mb-12 sm:mb-16">
-
-                    <!-- 1. Wide Horizontal Project Card (6 Columns on Desktop) -->
-                    <div
-                        class="md:col-span-2 lg:col-span-6 flex flex-col sm:flex-row border-[2px] border-[#201F2B] bg-white rounded-2xl overflow-hidden min-h-[300px]">
-                        <!-- Content Side -->
-                        <div
-                            class="w-full sm:w-1/2 p-6 sm:p-8 flex flex-col justify-between border-b sm:border-b-0 sm:border-l border-black">
-                            <div>
-                                <span class="block text-xs font-semibold text-gray-500 tracking-wider mb-2.5 uppercase">
-                                    {{ section1Data.featured.tag }}
-                                </span>
-                                <h2 class="text-xl sm:text-2xl font-bold text-black leading-snug mb-3">
-                                    {{ section1Data.featured.title }}
-                                </h2>
-                                <p class="text-gray-600 text-sm leading-relaxed mb-6">
-                                    {{ section1Data.featured.description }}
-                                </p>
-                            </div>
-                            <a :href="section1Data.featured.link"
-                                class="inline-flex items-center gap-2 text-sm font-bold text-black hover:text-medical-blue transition-colors group select-none">
-                                <!-- <span>{{ section1Data.featured.linkText }}</span> -->
-                                <!-- <svg class="w-4 h-4 rotate-180 transition-transform group-hover:-translate-x-1"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                        d="M9 5l7 7-7 7" />
-                                </svg> -->
-                            </a>
+                <SectionTitle id="sites-heading" title="مواقع نفّذناها" />
+                <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                    <article v-for="w in websites" :key="w.id" class="pf-card">
+                        <a :href="w.url" target="_blank" rel="noopener noreferrer" class="pf-card__media"
+                            :aria-label="`زيارة ${w.name}`">
+                            <img :src="w.image" :alt="w.name" loading="lazy" />
+                        </a>
+                        <div class="pf-card__body">
+                            <img :src="w.logo" :alt="`شعار ${w.name}`" class="pf-logo" loading="lazy" />
+                            <h3 class="pf-title">{{ w.name }}</h3>
+                            <p class="pf-desc">{{ w.description }}</p>
+                            <a :href="w.url" target="_blank" rel="noopener noreferrer" class="pf-btn">زيارة الموقع</a>
                         </div>
-
-                        <!-- Image / Placeholder Side -->
-                        <div
-                            class="w-full sm:w-1/2 bg-[#E5E7EB] min-h-[220px] sm:min-h-full flex items-center justify-center relative overflow-hidden">
-                            <img v-if="section1Data.featured.image" :src="section1Data.featured.image"
-                                :alt="section1Data.featured.title" class="w-full h-full object-cover" />
-                            <div v-else class="flex items-center justify-center w-full h-full p-6">
-                                <!-- <svg class="w-20 h-20 sm:w-24 sm:h-24 text-[#9CA3AF]" viewBox="0 0 80 80" fill="none">
-                                    <rect width="80" height="80" rx="16" fill="currentColor" />
-                                    <circle cx="28" cy="28" r="6" fill="#E5E7EB" />
-                                    <path d="M16 62L36 38L48 52L58 40L68 62H16Z" fill="#E5E7EB" />
-                                </svg> -->
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 2. Vertical Project Card 1 (3 Columns on Desktop) -->
-                    <div v-for="item in section1Data.items" :key="item.id"
-                        class="md:col-span-1 lg:col-span-3 flex flex-col border-[2px] border-[#201F2B] bg-white rounded-2xl overflow-hidden min-h-[380px]">
-                        <!-- Content Top -->
-                        <div class="p-6 sm:p-7 flex flex-col justify-between flex-1 border-b border-black">
-                            <div>
-                                <span class="block text-xs font-semibold text-gray-500 tracking-wider mb-2.5 uppercase">
-                                    {{ item.tag }}
-                                </span>
-                                <h3 class="text-lg sm:text-xl font-bold text-black leading-snug mb-3">
-                                    {{ item.title }}
-                                </h3>
-                                <p class="text-gray-600 text-sm leading-relaxed mb-6">
-                                    {{ item.description }}
-                                </p>
-                            </div>
-                            <a :href="item.link"
-                                class="inline-flex items-center gap-2 text-sm font-bold text-black hover:text-medical-blue transition-colors group select-none">
-                                <!-- <span>{{ item.linkText }}</span> -->
-                                <!-- <svg class="w-4 h-4 rotate-180 transition-transform group-hover:-translate-x-1"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                        d="M9 5l7 7-7 7" />
-                                </svg> -->
-                            </a>
-                        </div>
-
-                        <!-- Image Bottom -->
-                        <div
-                            class="h-44 sm:h-48 bg-[#E5E7EB] flex items-center justify-center relative overflow-hidden flex-shrink-0">
-                            <img v-if="item.image" :src="item.image" :alt="item.title"
-                                class="w-full h-full object-cover" />
-                            <div v-else class="flex items-center justify-center w-full h-full p-4">
-                                <!-- <svg class="w-16 h-16 sm:w-20 sm:h-20 text-[#9CA3AF]" viewBox="0 0 80 80" fill="none">
-                                    <rect width="80" height="80" rx="16" fill="currentColor" />
-                                    <circle cx="28" cy="28" r="6" fill="#E5E7EB" />
-                                    <path d="M16 62L36 38L48 52L58 40L68 62H16Z" fill="#E5E7EB" />
-                                </svg> -->
-                            </div>
-                        </div>
-                    </div>
-
+                    </article>
                 </div>
-
-                <!-- ==============================================
-              SECTION 2: العكس (كارتين رأسيين يمين + كارت كبير عريض يسار)
-        ============================================== -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-
-                    <!-- 1. Vertical Project Cards (3 Columns + 3 Columns on Desktop) -->
-                    <div v-for="item in section2Data.items" :key="item.id"
-                        class="md:col-span-1 lg:col-span-3 flex flex-col border-[2px] border-[#201F2B] bg-white rounded-2xl overflow-hidden min-h-[380px]">
-                        <!-- Content Top -->
-                        <div class="p-6 sm:p-7 flex flex-col justify-between flex-1 border-b border-black">
-                            <div>
-                                <span class="block text-xs font-semibold text-gray-500 tracking-wider mb-2.5 uppercase">
-                                    {{ item.tag }}
-                                </span>
-                                <h3 class="text-lg sm:text-xl font-bold text-black leading-snug mb-3">
-                                    {{ item.title }}
-                                </h3>
-                                <p class="text-gray-600 text-sm leading-relaxed mb-6">
-                                    {{ item.description }}
-                                </p>
-                            </div>
-                            <a :href="item.link"
-                                class="inline-flex items-center gap-2 text-sm font-bold text-black hover:text-medical-blue transition-colors group select-none">
-                                <!-- <span>{{ item.linkText }}</span> -->
-                                <!-- <svg class="w-4 h-4 rotate-180 transition-transform group-hover:-translate-x-1"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                        d="M9 5l7 7-7 7" />
-                                </svg>                 <!-- <svg class="w-4 h-4 rotate-180 transition-transform group-hover:-translate-x-1"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                        d="M9 5l7 7-7 7" />
-                                </svg> -->
-                            </a>
-                        </div>
-
-                        <!-- Image Bottom -->
-                        <div
-                            class="h-44 sm:h-48 bg-[#E5E7EB] flex items-center justify-center relative overflow-hidden flex-shrink-0">
-                            <img v-if="item.image" :src="item.image" :alt="item.title"
-                                class="w-full h-full object-cover" />
-                            <div v-else class="flex items-center justify-center w-full h-full p-4">
-                                <!-- <svg class="w-16 h-16 sm:w-20 sm:h-20 text-[#9CA3AF]" viewBox="0 0 80 80" fill="none">
-                                    <rect width="80" height="80" rx="16" fill="currentColor" />
-                                    <circle cx="28" cy="28" r="6" fill="#E5E7EB" />
-                                    <path d="M16 62L36 38L48 52L58 40L68 62H16Z" fill="#E5E7EB" />
-                                </svg> -->
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 2. Wide Horizontal Project Card (6 Columns on Desktop) -->
-                    <div
-                        class="md:col-span-2 lg:col-span-6 flex flex-col sm:flex-row border-[2px] border-[#201F2B] bg-white rounded-2xl overflow-hidden min-h-[380px]">
-                        <!-- Content Side -->
-                        <div
-                            class="w-full sm:w-1/2 p-6 sm:p-8 flex flex-col justify-between border-b sm:border-b-0 sm:border-l border-black">
-                            <div>
-                                <span class="block text-xs font-semibold text-gray-500 tracking-wider mb-2.5 uppercase">
-                                    {{ section2Data.featured.tag }}
-                                </span>
-                                <h2 class="text-xl sm:text-2xl font-bold text-black leading-snug mb-3">
-                                    {{ section2Data.featured.title }}
-                                </h2>
-                                <p class="text-gray-600 text-sm leading-relaxed mb-6">
-                                    {{ section2Data.featured.description }}
-                                </p>
-                            </div>
-                            <a :href="section2Data.featured.link"
-                                class="inline-flex items-center gap-2 text-sm font-bold text-black hover:text-medical-blue transition-colors group select-none">
-                                <!-- <span>{{ section2Data.featured.linkText }}</span> -->
-                                <!-- <svg class="w-4 h-4 rotate-180 transition-transform group-hover:-translate-x-1"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                        d="M9 5l7 7-7 7" />
-                                </svg> -->
-                            </a>
-                        </div>
-
-                        <!-- Image / Placeholder Side -->
-                        <div
-                            class="w-full sm:w-1/2 bg-[#E5E7EB] min-h-[220px] sm:min-h-full flex items-center justify-center relative overflow-hidden">
-                            <img v-if="section2Data.featured.image" :src="section2Data.featured.image"
-                                :alt="section2Data.featured.title" class="w-full h-full object-cover" />
-                            <div v-else class="flex items-center justify-center w-full h-full p-6">
-                                <!-- <svg class="w-20 h-20 sm:w-24 sm:h-24 text-[#9CA3AF]" viewBox="0 0 80 80" fill="none">
-                                    <rect width="80" height="80" rx="16" fill="currentColor" />
-                                    <circle cx="28" cy="28" r="6" fill="#E5E7EB" />
-                                    <path d="M16 62L36 38L48 52L58 40L68 62H16Z" fill="#E5E7EB" />
-                                </svg> -->
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-
             </div>
-        </main>
+        </section>
 
-        <!-- Footer -->
+        <!-- المنصات -->
+        <section class="py-16 md:py-20 bg-nahg-aqua-5 overflow-hidden" aria-labelledby="platforms-heading">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <SectionTitle id="platforms-heading" title="منصات وأنظمة" />
+                <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                    <article v-for="pl in platforms" :key="pl.id" class="pf-card">
+                        <a :href="pl.url" target="_blank" rel="noopener noreferrer" class="pf-card__media"
+                            :aria-label="`فتح ${pl.name}`">
+                            <img :src="pl.image" :alt="pl.name" loading="lazy" />
+                        </a>
+                        <div class="pf-card__body">
+                            <img :src="pl.logo" :alt="`شعار ${pl.name}`" class="pf-logo" loading="lazy" />
+                            <h3 class="pf-title">{{ pl.name }}</h3>
+                            <p class="pf-desc">{{ pl.description }}</p>
+                            <a :href="pl.url" target="_blank" rel="noopener noreferrer" class="pf-btn">المزيد...</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <CTAStripe />
         <Footer />
     </div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
-import TopBar from '@/components/TopBar.vue'
 import Navbar from '@/components/Navbar.vue'
 import Footer from '@/components/Footer.vue'
 import sectionHeader from '@/components/sectionHeader.vue'
+import SectionTitle from '@/components/SectionTitle.vue'
+import CTAStripe from '@/components/CTAStripe.vue'
+import imgRekaz from '@/assets/imgs/portfolio/real/rekaz.webp'
+import imgMidad from '@/assets/imgs/portfolio/real/midad.webp'
+import imgFares from '@/assets/imgs/portfolio/real/fares.webp'
+import imgRuqi from '@/assets/imgs/portfolio/real/ruqi.webp'
+import imgSharah from '@/assets/imgs/portfolio/real/sharah.webp'
+import imgManager from '@/assets/imgs/portfolio/real/manager.webp'
+import logoNahg from '@/assets/imgs/portfolio/logos/nahg.webp'
+import imgNaama from '@/assets/imgs/portfolio/real/nemaa.webp'
+import imgKafaa from '@/assets/imgs/portfolio/real/kafaa.webp'
+import imgKafaaAdmin from '@/assets/imgs/portfolio/real/kafaadash.webp'
+import imgTask from '@/assets/imgs/portfolio/real/task.webp'
+import logoRekaz from '@/assets/imgs/portfolio/logos/rekaz.webp'
+import logoFares from '@/assets/imgs/portfolio/logos/fares.webp'
+import logoRuqi from '@/assets/imgs/portfolio/logos/ruqi.webp'
+import logoSharah from '@/assets/imgs/portfolio/logos/sharah.webp'
+import logoNaama from '@/assets/imgs/portfolio/logos/naama.webp'
+import logoMidad from '@/assets/imgs/portfolio/logos/midad.webp'
 
-import img1 from '../assets/imgs/portfolio/project1.png'
-import img2 from '../assets/imgs/portfolio/project2.png'
-import img3 from '../assets/imgs/portfolio/project3.png'
-import img4 from '../assets/imgs/portfolio/project4.png'
-import img5 from '../assets/imgs/portfolio/project5.png'
-import img6 from '../assets/imgs/portfolio/project6.png'
+const bannerTitle = 'سابقة الأعمال'
+const bannerDescription = 'مواقع ومنصات حقيقية نفّذناها مع جمعيات ومؤسسات القطاع الثالث.'
 
-const bannerTitle = "سابقة الأعمال والإنجازات";
-const bannerPageTitle = "سابقة الأعمال والإنجازات";
-const bannerDescription = "نستعرض نماذج واقعية من الحلول الاستراتيجية، برامج الحوكمة، ومبادرات التحول الرقمي التي قمنا بتنفيذها لشركائنا في القطاع غير الربحي بالمملكة.";
+// البيانات والصور من مشروع Nahg_System (دليل مواقع ومنصات الشركة)
+const websites = [
+    { id: 'rekaze', name: 'جمعية ركاز', description: 'مبادرات تنموية وتأهيل مجتمعي مستدام لخدمة وتمكين المستفيدين.', url: 'https://rekaze.org.sa', image: imgRekaz, logo: logoRekaz },
+    { id: 'midad', name: 'جمعية مداد', description: 'منظومة إثرائية لنشر المعرفة ودعم البرامج الثقافية والتعليمية للمجتمع.', url: 'https://midad.org.sa', image: imgMidad, logo: logoMidad },
+    { id: 'alfaris', name: 'جمعية الفارس', description: 'برامج دعم وتمكين للشباب ورعاية المبادرات النوعية الرائدة.', url: 'https://alfaris.org.sa', image: imgFares, logo: logoFares },
+    { id: 'ruqi', name: 'جمعية رُقي', description: 'موقع الجمعية مع لوحة تحكم لإدارة المحتوى وعرض برامجها ومبادراتها.', url: 'https://rhc.org.sa', image: imgRuqi, logo: logoRuqi },
+    { id: 'sharah', name: 'مؤسسة شارة الوقفية', description: 'الموقع الرسمي لمؤسسة شارة الوقفية مع لوحة تحكم كاملة لإدارة المحتوى.', url: 'https://sharah.org.sa', image: imgSharah, logo: logoSharah },
+    { id: 'naama', name: 'جمعية نماء', description: 'منظومة رقمية لوجستية لحفظ النعمة وتوزيع الفائض الغذائي بكفاءة وموثوقية.', url: 'https://naama.org.sa', image: imgNaama, logo: logoNaama },
+]
 
-// Section 1 Data: كارت كبير يمين + كارتين يسار
-const section1Data = ref({
-    featured: {
-        id: 1,
-        tag: 'لوحة قياس الأداء والامتثال',
-        title: 'نظام الحوكمة الرقمي الشامل للجمعيات',
-        description: 'تطوير لوحة تحكم ذكية ترصد مؤشرات الامتثال لمعايير المركز الوطني لتنمية القطاع غير الربحي بدقة ومتابعة آنية للملفات والسياسات.',
-        link: '#',
-        linkText: 'استكشف المنصة',
-        image: img1,
-    },
-    items: [
-        {
-            id: 2,
-            tag: 'مشاريع واقعية',
-            title: 'بناء الخطة الاستراتيجية الخمسية',
-            description: 'صياغة أهداف وركائز تشغيلية قابلة للقياس مع ربطها المباشر بمستهدفات رؤية 2030 لتعظيم الأثر التنموي.',
-            link: '#',
-            linkText: 'عرض التفاصيل',
-            image: img2,
-        },
-        {
-            id: 3,
-            tag: 'المجتمع والمانحين',
-            title: 'منصة مراجعة وتقييم المبادرات',
-            description: 'أداة تفاعلية لإشراك أصحاب المصلحة وتلقي الملاحظات التقييمية لتحسين جودة التدخلات المجتمعية.',
-            link: '#',
-            linkText: 'انضم للمنصة',
-            image: img3,
-        }
-    ]
-})
-
-// Section 2 Data: المعكوس (كارتين يمين + كارت كبير يسار)
-const section2Data = ref({
-    featured: {
-        id: 4,
-        tag: 'الاستدامة الوقفية والمالية',
-        title: 'تأسيس الصناديق والمحافظ الاستثمارية',
-        description: 'تصميم أوعية استثمارية وقفية آمنة تضمن تدفقات نقدية مستمرة لتمويل برامج الجمعيات الأهلية واستقرارها المؤسسي.',
-        link: '#',
-        linkText: 'استكشف الحلول',
-        image: img4,
-    },
-    items: [
-        {
-            id: 5,
-            tag: 'التحول الرقمي',
-            title: 'متاجر التبرع السريع الذكية',
-            description: 'ربط بوابات الدفع الوطنية (مدى، أبل باي) وأتمتة مسارات استقطاب المتبرعين وتوليد التقارير المالية الفورية.',
-            link: '#',
-            linkText: 'مشاهدة النموذج',
-            image: img5,
-        },
-        {
-            id: 6,
-            tag: 'إدارة المكاتب PMO',
-            title: 'حوكمة وتشغيل المكاتب التنفيذية',
-            description: 'هيكلة آليات إدارة المشاريع وفق معايير الجودة لإنجاز المشاريع في مواعيدها وميزانياتها المحددة بدقة.',
-            link: '#',
-            linkText: 'تعرف على الآلية',
-            image: img6,
-        }
-    ]
-})
+const platforms = [
+    { id: 'kafaa', name: 'منصة كفاءة', description: 'منصة خدمات رقمية لتقديم الخدمات للمستفيدين وإدارتها بكفاءة.', url: 'https://kafaa.naama.org.sa', image: imgKafaa, logo: logoNaama },
+    { id: 'manager', name: 'منظومة نهج', description: 'عرض ومتابعة جميع مواقع وأنظمة الشركة وحالتها من مكان واحد.', url: 'https://dashboard.nahg.com.sa', image: imgManager, logo: logoNahg },
+    { id: 'midad-tasks', name: 'نظام مداد لإدارة المهام', description: 'توزيع مهام فرق العمل ومتابعة تنفيذها وقياس الإنجاز.', url: 'https://system.midad.org.sa', image: imgTask, logo: logoMidad },
+]
 </script>
 
 <style scoped>
-/* Scoped styles kept clean and minimalist */
+.pf-logo {
+    height: 56px;
+    width: auto;
+    max-width: 200px;
+    object-fit: contain;
+    object-position: right center;
+    align-self: flex-start;
+    margin-bottom: 4px;
+}
+
+.pf-card {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    border-radius: 24px;
+    background: #fafafa;
+    border: 1px solid #e7ebeb;
+    box-shadow: 0 18px 40px -26px rgba(22, 63, 69, 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.pf-card:hover {
+    transform: translateY(-6px);
+    border-color: #79cdcf;
+    box-shadow: 0 28px 50px -26px rgba(22, 63, 69, 0.5);
+}
+
+.pf-card__media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #ddf1f2;
+}
+
+.pf-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.pf-card:hover .pf-card__media img {
+    transform: scale(1.05);
+}
+
+.pf-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    align-items: flex-start;
+    padding: 18px 10px 10px;
+}
+
+.pf-tag {
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: #ddf1f2;
+    color: #163f45;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.pf-title {
+    margin-top: 12px;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.45;
+    color: #163f45;
+}
+
+.pf-desc {
+    margin: 8px 0 20px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #517074;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* زرار "المزيد..." زي المرجع: غامق بحواف مدورة خفيف */
+.pf-btn {
+    margin-top: auto;
+    padding: 10px 26px;
+    border-radius: 10px;
+    background: #163f45;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 2px solid #163f45;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.pf-btn:hover {
+    background: #fff;
+    color: #163f45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pf-card,
+    .pf-card__media img {
+        transition: none;
+    }
+}
 </style>

@@ -153,7 +153,7 @@ const navItems = [
   { label: 'الرئيسية', route: '/' },
   { label: 'عن الشركة', route: '/about' },
   { label: 'الخدمات', route: '/services' },
-  { label: 'الأسعار', route: 'https://wx0xe0.zid.store/', external: true },
+  { label: 'الأسعار', route: '/pricing' },
   { label: 'سابقة اعمال', route: '/portfolio' },
   { label: 'اتصل بنا', route: '/contact' },
 ]

@@ -15,9 +15,9 @@
     <!-- overflow-hidden: خطوط الديكور بتاعة الهيدر بتوصل لحافة الشاشة -->
     <section id="services" class="py-16 md:py-24 overflow-hidden" aria-labelledby="services-heading">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <SectionTitle id="services-heading" title="كل ما تحتاجه جمعيتك في مكان واحد" />
+            <SectionTitle v-if="showTitle" id="services-heading" title="كل ما تحتاجه جمعيتك في مكان واحد" />
 
-            <div ref="track" class="pg-grid" @scroll.passive="onScroll">
+            <div ref="track" class="pg-grid" :class="{ 'pg-grid--flush': !showTitle }" @scroll.passive="onScroll">
                 <router-link v-for="s in services" :key="s.slug" :to="`/services/${s.slug}`" class="pg-card">
                     <div class="pg-card__media">
                         <img :src="s.img" alt="" loading="lazy" />
@@ -79,14 +79,31 @@
                     </svg>
                 </button>
             </div>
+
+            <div v-if="moreTo" class="pg-more">
+                <div class="pb-2 pe-2">
+                    <OffsetButton :to="moreTo">المزيد</OffsetButton>
+                </div>
+            </div>
         </div>
     </section>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import SectionTitle from './SectionTitle.vue'
-import { services, gradeOf } from '@/data/services'
+import OffsetButton from './OffsetButton.vue'
+import { services as allServices, gradeOf } from '@/data/services'
+
+// الرئيسية: أول 6 كروت + زرار المزيد. صفحة الخدمات: limit=0 يعني الكل وبدون العنوان
+const props = defineProps({
+    limit: { type: Number, default: 6 },
+    start: { type: Number, default: 0 },
+    // لينك زرار "المزيد" تحت الكروت (فاضي = من غير زرار)
+    moreTo: { type: String, default: '' },
+    showTitle: { type: Boolean, default: true },
+})
+const services = computed(() => allServices.slice(props.start, props.limit ? props.start + props.limit : undefined))
 
 // سلايدر الموبايل: الكروت جنب بعض بالعرض والأسهم بتحرّك كارت كارت
 const track = ref(null)
@@ -101,7 +118,7 @@ const stepOf = (el) => {
 const go = (i) => {
     const el = track.value
     if (!el) return
-    const idx = Math.max(0, Math.min(services.length - 1, i))
+    const idx = Math.max(0, Math.min(services.value.length - 1, i))
     // في RTL الـ scrollLeft بيبقى بالسالب: الكارت اللي بعده على الشمال
     el.scrollTo({ left: -idx * stepOf(el), behavior: 'smooth' })
     active.value = idx
@@ -110,7 +127,7 @@ const go = (i) => {
 const onScroll = () => {
     const el = track.value
     if (!el) return
-    active.value = Math.min(services.length - 1, Math.round(Math.abs(el.scrollLeft) / stepOf(el)))
+    active.value = Math.min(services.value.length - 1, Math.round(Math.abs(el.scrollLeft) / stepOf(el)))
 }
 </script>
 
@@ -354,5 +371,13 @@ const onScroll = () => {
     .pg-card:focus-visible .pg-card__media img {
         transform: none;
     }
+}
+.pg-grid--flush {
+    margin-top: 0;
+}
+.pg-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
 }
 </style>
